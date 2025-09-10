@@ -9,4 +9,12 @@ class Jadwal extends Model
 {
     /** @use HasFactory<\Database\Factories\JadwalFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'uuid',
+        'nama_kegiatan',
+        'tanggal',
+        'lokasi',
+        'keterangan',
+    ];
 }

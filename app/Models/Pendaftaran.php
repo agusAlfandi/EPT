@@ -11,6 +11,7 @@ class Pendaftaran extends Model
     use HasFactory;
 
     protected $fillable = [
+        'user_id',
         'uuid',
         'nama',
         'tempat_lahir',

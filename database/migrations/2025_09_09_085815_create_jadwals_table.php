@@ -15,8 +15,7 @@ return new class extends Migration
             $table->id();
             $table->uuid('uuid')->unique();
             $table->string('nama_kegiatan');
-            $table->date('tanggal');
-            $table->time('waktu');
+            $table->datetime('tanggal');
             $table->string('lokasi');
             $table->text('keterangan')->nullable();
             $table->timestamps();

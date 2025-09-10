@@ -13,6 +13,8 @@ class PendaftaranSeeder extends Seeder
      */
     public function run(): void
     {
+        Pendaftaran::factory()->create(['user_id' => 1]);
+
         Pendaftaran::factory(100)->create();
     }
 }

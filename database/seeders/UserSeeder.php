@@ -14,8 +14,9 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(1)->create();
-         $peserta = User::firstOrCreate([
+        User::factory(10)->create();
+        // Create peserta user with web guard role
+        $peserta = User::firstOrCreate([
             'name' => fake()->name(),
             'username' => 'Peserta',
             'email_verified_at' => now(),
@@ -23,16 +24,18 @@ class UserSeeder extends Seeder
             'password' => bcrypt('password'),
         ]);
 
-        $peserta->assignRole('Peserta');
+        // Assign peserta role (which exists for web guard)
+        $peserta->assignRole('peserta');
 
-        $admin = User::firstOrCreate([
+        // Create admin user in admins table
+        $admin = Admin::firstOrCreate([
             'username' => 'Admin',
-            'name' => 'Admin',
-            'email' => 'admin@example.com',
+            'nama' => 'Administrator',
+            // 'email' => 'admin@example.com',
             'password' => bcrypt('password'),
         ]);
 
-        $admin->assignRole('Admin');
-
+        // Assign admin role (which exists for admin guard)
+        $admin->assignRole('admin');
     }
 }

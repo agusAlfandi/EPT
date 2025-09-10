@@ -42,7 +42,13 @@
               <a href="#" class="nav-link d-flex lh-1 p-0 px-2" data-bs-toggle="dropdown" aria-label="Open user menu">
                 <span class="avatar avatar-sm" style="background-image: url(./static/avatars/000m.jpg)"> </span>
                 <div class="d-none d-xl-block ps-2">
-                  <div>{{ auth()->user()->name ?? auth()->user()->nama ?? auth()->user()->username }}</div>
+                                    <div>
+                    @if(auth('admin')->check())
+                      {{ auth('admin')->user()->nama }}
+                    @elseif(auth('web')->check())
+                      {{ auth('web')->user()->name }}
+                    @endif
+                  </div>
                   <div class="mt-1 small text-secondary">UI Designer</div>
                 </div>
               </a>

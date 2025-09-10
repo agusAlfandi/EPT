@@ -14,21 +14,31 @@ class RolePermissionSeeder extends Seeder
      */
     public function run(): void
     {
+        // Permissions for 'web' guard (Peserta)
         Permission::firstOrCreate(['name' => 'create pendaftaran', 'guard_name' => 'web']);
         Permission::firstOrCreate(['name' => 'edit pendaftaran', 'guard_name' => 'web']);
         Permission::firstOrCreate(['name' => 'delete pendaftaran', 'guard_name' => 'web']);
         Permission::firstOrCreate(['name' => 'view pendaftaran', 'guard_name' => 'web']);
 
-        Permission::firstOrCreate(['name' => 'create pendaftaran admin', 'guard_name' => 'web']);
-        Permission::firstOrCreate(['name' => 'edit pendaftaran admin', 'guard_name' => 'web']);
-        Permission::firstOrCreate(['name' => 'delete pendaftaran admin', 'guard_name' => 'web']);
-        Permission::firstOrCreate(['name' => 'view pendaftaran admin', 'guard_name' => 'web']);
+        // Permissions for 'admin' guard (Admin)
+        Permission::firstOrCreate(['name' => 'create pendaftaran admin', 'guard_name' => 'admin']);
+        Permission::firstOrCreate(['name' => 'edit pendaftaran admin', 'guard_name' => 'admin']);
+        Permission::firstOrCreate(['name' => 'delete pendaftaran admin', 'guard_name' => 'admin']);
+        Permission::firstOrCreate(['name' => 'view pendaftaran admin', 'guard_name' => 'admin']);
 
-        // Permission::firstOrCreate(['name' => 'edit profile', 'guard_name' => 'web']);
-        // Permission::firstOrCreate(['name' => 'show profile', 'guard_name' => 'web']);
-        // Permission::firstOrCreate(['name' => 'view profile', 'guard_name' => 'web']);
+        Permission::firstOrCreate(['name' => 'create jadwal', 'guard_name' => 'admin']);
+        Permission::firstOrCreate(['name' => 'edit jadwal', 'guard_name' => 'admin']);
+        Permission::firstOrCreate(['name' => 'delete jadwal', 'guard_name' => 'admin']);
+        Permission::firstOrCreate(['name' => 'view jadwal', 'guard_name' => 'admin']);
 
-        Role::firstOrCreate(['name' => 'Admin', 'guard_name' => 'web'])->givePermissionTo(['create pendaftaran admin', 'edit pendaftaran admin', 'delete pendaftaran admin', 'view pendaftaran admin']);
-        Role::firstOrCreate(['name' => 'Peserta', 'guard_name' => 'web'])->givePermissionTo(['create pendaftaran', 'edit pendaftaran', 'delete pendaftaran', 'view pendaftaran']);
+         Permission::firstOrCreate(['name' => 'create jadwal', 'guard_name' => 'web']);
+        Permission::firstOrCreate(['name' => 'edit jadwal', 'guard_name' => 'web']);
+        Permission::firstOrCreate(['name' => 'delete jadwal', 'guard_name' => 'web']);
+        Permission::firstOrCreate(['name' => 'view jadwal', 'guard_name' => 'web']);
+        // Roles for 'web' guard
+        Role::firstOrCreate(['name' => 'Peserta', 'guard_name' => 'web'])->givePermissionTo(['create pendaftaran', 'edit pendaftaran', 'delete pendaftaran', 'view pendaftaran', 'view jadwal']);
+
+        // Roles for 'admin' guard
+        Role::firstOrCreate(['name' => 'Admin', 'guard_name' => 'admin'])->givePermissionTo(['create pendaftaran admin', 'edit pendaftaran admin', 'delete pendaftaran admin', 'view pendaftaran admin', 'create jadwal', 'edit jadwal', 'delete jadwal', 'view jadwal']);
     }
 }

@@ -42,20 +42,20 @@
                             </form>
                             {{-- search --}}
                         </div>
-                    {{-- <a href="#" id="btn-daftar" class="btn btn-primary btn-5 d-none d-sm-inline-block">
+                    <a href="#" id="btn-daftar" class="btn btn-primary btn-5 d-none d-sm-inline-block">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" class="icon icon-2">
                             <path d="M12 5l0 14" />
                             <path d="M5 12l14 0" />
                         </svg>
-                        Daftar
-                    </a> --}}
+                        Create Peserta
+                    </a>
 
                     {{-- Tombol Edit di Webix datatable, bukan di Blade --}}
                 </div>
 
-                <div class="card-body" style="height: 100vh; overflow:auto;">
+                <div class="card-body" style="height: auto; overflow:auto;">
                     <div id="webix_datatable" style="height:auto;"></div>
                 </div>
             </div>
@@ -213,115 +213,115 @@
         document.addEventListener("click", function(e) {
             if (e.target.classList.contains("btn-edit")) {
                 const uuid = e.target.getAttribute("data-id");
-                window.location.href = `/pendaftaran/${uuid}/edit`;
+                window.location.href = `/admin-pendaftaran/${uuid}/edit`;
             }
         });
 
         // Event handler tombol daftar - create modal dynamically
-        // document.getElementById('btn-daftar').addEventListener('click', function(e) {
-        //     e.preventDefault();
+        document.getElementById('btn-daftar').addEventListener('click', function(e) {
+            e.preventDefault();
 
-        //     // Check if modal already exists
-        //     let modal = document.getElementById('modal-create-peserta');
-        //     if (!modal) {
-        //         // Create modal dynamically
-        //         const modalHTML = `
-        //             <div class="modal fade" id="modal-create-peserta" tabindex="-1" aria-hidden="true">
-        //                 <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
-        //                     <div class="modal-content">
-        //                         <div class="modal-header">
-        //                             <h5 class="modal-title">New Daftar</h5>
-        //                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        //                         </div>
-        //                         <form action="{{ route('pendaftaran.store') }}" method="post" autocomplete="off" novalidate>
-        //                             @csrf
-        //                             <div class="modal-body">
-        //                                 <div class="mb-3">
-        //                                     <label class="form-label">Name</label>
-        //                                     <input type="text" class="form-control" name="nama" placeholder="Your daftar name" />
-        //                                 </div>
-        //                                 <div class="row">
-        //                                     <div class="col-lg-6">
-        //                                         <div class="mb-3">
-        //                                             <label class="form-label">Tempat lahir</label>
-        //                                             <input type="text" class="form-control" name="tempat_lahir" placeholder="Your tempat lahir" />
-        //                                         </div>
-        //                                     </div>
-        //                                     <div class="col-lg-6">
-        //                                         <div class="mb-3">
-        //                                             <label class="form-label">Tanggal lahir</label>
-        //                                             <input type="date" class="form-control" name="tanggal_lahir" />
-        //                                         </div>
-        //                                     </div>
-        //                                     <div class="mb-3">
-        //                                         <label class="form-label">Jenis Kelamin</label>
-        //                                         <select class="form-select" name="jenis_kelamin">
-        //                                             <option value="" selected disabled>-- Pilih Jenis Kelamin --</option>
-        //                                             <option value="L">Laki-laki</option>
-        //                                             <option value="P">Perempuan</option>
-        //                                         </select>
-        //                                     </div>
-        //                                     <div class="mb-3">
-        //                                         <label class="form-label">Alamat</label>
-        //                                         <textarea class="form-control" rows="2" name="alamat"></textarea>
-        //                                     </div>
-        //                                     <div class="mb-3">
-        //                                         <label class="form-label">No. Telepon</label>
-        //                                         <input type="text" class="form-control" name="no_telepon" />
-        //                                     </div>
-        //                                     <div class="mb-3">
-        //                                         <label class="form-label">Asal Sekolah</label>
-        //                                         <input type="text" class="form-control" name="asal_sekolah" />
-        //                                     </div>
-        //                                     <div class="mb-3">
-        //                                         <label class="form-label">Email</label>
-        //                                         <input type="email" class="form-control" name="email" />
-        //                                     </div>
-        //                                     <div class="mb-3">
-        //                                         <label class="form-label">Pendidikan Terakhir</label>
-        //                                         <select class="form-select" name="pendidikan_terakhir">
-        //                                             <option value="" selected disabled>-- Pilih Pendidikan Terakhir --</option>
-        //                                             <option value="SD">SD</option>
-        //                                             <option value="SMP">SMP</option>
-        //                                             <option value="SMA">SMA</option>
-        //                                             <option value="D1">D1</option>
-        //                                             <option value="D2">D2</option>
-        //                                             <option value="D3">D3</option>
-        //                                             <option value="S1">S1</option>
-        //                                             <option value="S2">S2</option>
-        //                                             <option value="S3">S3</option>
-        //                                         </select>
-        //                                     </div>
-        //                                     <div class="mb-3">
-        //                                         <label class="form-label">Program Studi</label>
-        //                                         <input type="text" class="form-control" name="program_studi" />
-        //                                     </div>
-        //                                 </div>
-        //                             </div>
-        //                             <div class="modal-footer">
-        //                                 <a href="#" class="btn btn-link link-secondary btn-3" data-bs-dismiss="modal"> Cancel </a>
-        //                                 <button type="submit" class="btn btn-primary btn-5 ms-auto">
-        //                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-        //                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-        //                                         stroke-linejoin="round" class="icon icon-2">
-        //                                         <path d="M12 5l0 14" />
-        //                                         <path d="M5 12l14 0" />
-        //                                     </svg>
-        //                                     Create new daftar
-        //                                 </button>
-        //                             </div>
-        //                         </form>
-        //                     </div>
-        //                 </div>
-        //             </div>
-        //         `;
+            // Check if modal already exists
+            let modal = document.getElementById('modal-create-peserta');
+            if (!modal) {
+                // Create modal dynamically
+                const modalHTML = `
+                    <div class="modal fade" id="modal-create-peserta" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">New Daftar</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <form action="{{ route('pendaftaran.store') }}" method="post" autocomplete="off" novalidate>
+                                    @csrf
+                                    <div class="modal-body">
+                                        <div class="mb-3">
+                                            <label class="form-label">Name</label>
+                                            <input type="text" class="form-control" name="nama" placeholder="Your daftar name" />
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Tempat lahir</label>
+                                                    <input type="text" class="form-control" name="tempat_lahir" placeholder="Your tempat lahir" />
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Tanggal lahir</label>
+                                                    <input type="date" class="form-control" name="tanggal_lahir" />
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Jenis Kelamin</label>
+                                                <select class="form-select" name="jenis_kelamin">
+                                                    <option value="" selected disabled>-- Pilih Jenis Kelamin --</option>
+                                                    <option value="L">Laki-laki</option>
+                                                    <option value="P">Perempuan</option>
+                                                </select>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Alamat</label>
+                                                <textarea class="form-control" rows="2" name="alamat"></textarea>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">No. Telepon</label>
+                                                <input type="text" class="form-control" name="no_telepon" />
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Asal Sekolah</label>
+                                                <input type="text" class="form-control" name="asal_sekolah" />
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Email</label>
+                                                <input type="email" class="form-control" name="email" />
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Pendidikan Terakhir</label>
+                                                <select class="form-select" name="pendidikan_terakhir">
+                                                    <option value="" selected disabled>-- Pilih Pendidikan Terakhir --</option>
+                                                    <option value="SD">SD</option>
+                                                    <option value="SMP">SMP</option>
+                                                    <option value="SMA">SMA</option>
+                                                    <option value="D1">D1</option>
+                                                    <option value="D2">D2</option>
+                                                    <option value="D3">D3</option>
+                                                    <option value="S1">S1</option>
+                                                    <option value="S2">S2</option>
+                                                    <option value="S3">S3</option>
+                                                </select>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Program Studi</label>
+                                                <input type="text" class="form-control" name="program_studi" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <a href="#" class="btn btn-link link-secondary btn-3" data-bs-dismiss="modal"> Cancel </a>
+                                        <button type="submit" class="btn btn-primary btn-5 ms-auto">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round" class="icon icon-2">
+                                                <path d="M12 5l0 14" />
+                                                <path d="M5 12l14 0" />
+                                            </svg>
+                                            Create new daftar
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                `;
 
-        //         // Add modal to body
-        //         document.body.insertAdjacentHTML('beforeend', modalHTML);
-        //         modal = document.getElementById('modal-create-peserta');
-        //     }
-        //     $(modal).modal('show');
-        // });
+                // Add modal to body
+                document.body.insertAdjacentHTML('beforeend', modalHTML);
+                modal = document.getElementById('modal-create-peserta');
+            }
+            $(modal).modal('show');
+        });
 
     </script>
 @endsection

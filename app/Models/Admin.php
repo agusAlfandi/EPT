@@ -11,7 +11,7 @@ class Admin extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\AdminFactory> */
     use HasRoles, HasFactory;
-    protected $guard_name = 'web';
+    protected $guard_name = 'admin';
 
     protected $fillable = [
         'username',

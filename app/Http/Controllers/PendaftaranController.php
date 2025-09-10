@@ -19,6 +19,7 @@ class PendaftaranController extends Controller
         $keyword = $validated['nama'] ?? '';
         $jenisKelamin = $validated['jenis_kelamin'] ?? '';
         $query = Pendaftaran::query();
+        $query->where('user_id', auth()->id());
 
         if ($keyword) {
             $query->where(function($q) use ($keyword) {
@@ -43,10 +44,11 @@ class PendaftaranController extends Controller
     public function store(StorePendaftaranRequest $request)
     {
         $credentials = $request->validated();
-        // Log::info($credentials);
+        Log::info($credentials);
         try {
             // Simulate an error for demonstration purposes
             // throw new \Exception('Simulated exception');
+            $credentials['user_id'] = auth()->id();
             $credentials['uuid'] = Str::uuid()->toString();
             Pendaftaran::create($credentials);
         } catch (\Exception $e) {

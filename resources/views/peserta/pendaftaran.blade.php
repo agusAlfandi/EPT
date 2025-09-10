@@ -55,7 +55,7 @@
                     {{-- Tombol Edit di Webix datatable, bukan di Blade --}}
                 </div>
 
-                <div class="card-body" style="height: 100vh; overflow:auto;">
+                <div class="card-body" style="height:auto; overflow:auto;">
                     <div id="webix_datatable" style="height:auto;"></div>
                 </div>
             </div>

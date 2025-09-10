@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('pendaftarans', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('user_id')->nullable();
             $table->uuid('uuid')->unique();
             $table->string('nama');
             $table->string('tempat_lahir');
@@ -24,6 +25,8 @@ return new class extends Migration
             $table->string('program_studi');
             $table->string('email')->unique();
             $table->timestamps();
+
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 

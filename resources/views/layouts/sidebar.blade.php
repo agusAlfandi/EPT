@@ -232,20 +232,8 @@
             <!-- BEGIN NAVBAR MENU -->
             <ul class="navbar-nav pt-lg-3">
 
-                {{-- Debug information --}}
-                @auth
-                    <li class="nav-item">
-                        <div class="nav-link">
-                            <small class="text-muted">
-                                Debug: {{ get_class(auth()->user()) }} | 
-                                Can view admin: {{ auth()->user()->can('view pendaftaran admin') ? 'YES' : 'NO' }} |
-                                Roles: {{ auth()->user()->getRoleNames()->implode(', ') }}
-                            </small>
-                        </div>
-                    </li>
-                @endauth
-
                 @can('view pendaftaran admin')
+                {{-- @if(auth('admin')->check() && auth('admin')->user()->can('view pendaftaran admin')) --}}
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('admin.pendaftaran') ? 'active' : '' }}"
                         href="{{ route('admin.pendaftaran') }}">
@@ -262,9 +250,11 @@
                         <span class="nav-link-title">Manage Pendaftaran </span>
                     </a>
                 </li>
+                {{-- @endif --}}
                 @endcan
 
                 @can('view pendaftaran')
+                {{-- @if(auth('web')->check() && auth('web')->user()->can('view pendaftaran')) --}}
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('pendaftaran') ? 'active' : '' }}"
                         href="{{ route('pendaftaran') }}">
@@ -283,11 +273,44 @@
                 </li>
                 @endcan
 
-             {{-- <li class="nav-item"> --}}
+                {{-- @if(auth('admin')->check() && auth('admin')->user()->can('view admin'))
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#sidebar-authentication" data-bs-toggle="dropdown" data-bs-auto-close="false" role="button" aria-expanded="false">
+                        <span class="nav-link-icon d-md-none d-lg-inline-block">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-lock">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <rect x="5" y="11" width="14" height="10" rx="2" />
+                                <circle cx="12" cy="16" r="1" />
+                                <path d="m8 11v-4a4 4 0 0 1 8 0v4" />
+                            </svg>
+                        </span>
+                        <span class="nav-link-title">Admin</span>
+                    </a>
+                    <div class="dropdown-menu">
+                        @if(auth('admin')->check() && auth('admin')->user()->can('view admin'))
+                        <a class="dropdown-item" href="{{ route('admin.index') }}">
+                            <span class="nav-link-icon d-md-none d-lg-inline-block">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-users">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                    <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" />
+                                </svg>
+                            </span>
+                            Data Admin
+                        </a>
+                        @endif
+                    </div>
+                </li>
+                @endif --}}
 
+             {{-- <li class="nav-item"> --}}
+                @if(auth('admin')->check() && auth('admin')->user()->can('view jadwal'))
+                {{-- @can('view jadwal') --}}
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('kalender') ? 'active' : '' }}"
-                        href="{{ route('kalender') }}">
+                    <a class="nav-link {{ request()->routeIs('jadwal.admin') ? 'active' : '' }}"
+                        href="{{ route('jadwal.admin') }}">
                         <span
                             class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -306,7 +329,33 @@
                         <span class="nav-link-title"> Jadwal </span>
                     </a>
                 </li>
-
+                {{-- @endcan --}}
+                @else
+                {{-- @can('view jadwal') --}}
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('jadwal.peserta') ? 'active' : '' }}"
+                        href="{{ route('jadwal.peserta') }}">
+                        <span
+                            class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"
+                                class="icon icon-tabler icons-tabler-outline icon-tabler-calendar">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path
+                                    d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" />
+                                <path d="M16 3v4" />
+                                <path d="M8 3v4" />
+                                <path d="M4 11h16" />
+                                <path d="M11 15h1" />
+                                <path d="M12 15v3" />
+                            </svg></span>
+                        <span class="nav-link-title"> Jadwal </span>
+                    </a>
+                </li>
+                {{-- @endcan --}}
+                @endif
+                {{-- </li> --}}
                 {{-- <li class="nav-item dropdown">
                 <a
                   class="nav-link dropdown-toggle"

@@ -18,6 +18,7 @@ class PendaftaranFactory extends Factory
     {
         return [
             'uuid' => (string) \Illuminate\Support\Str::uuid(),
+            'user_id' => \App\Models\User::inRandomOrder()->first()->id,
             'nama' => $this->faker->name(),
             'tempat_lahir' => $this->faker->city(),
             'tanggal_lahir' => $this->faker->date(),

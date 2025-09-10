@@ -6,9 +6,9 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">Update Daftar</h5>
-                <a href="{{ route('pendaftaran') }}" class="btn-close" aria-label="Close"></a>
+                <a href="{{ route('admin.pendaftaran') }}" class="btn-close" aria-label="Close"></a>
             </div>
-            <form action="{{ route('pendaftaran.update', $pendaftaran->uuid) }}" method="post" autocomplete="off" novalidate>
+            <form action="{{ route('admin.pendaftaran.update', $pendaftaran->uuid) }}" method="post" autocomplete="off" novalidate>
                 @csrf
                 @method('PUT')
                 <input type="hidden" name="uuid" value="{{ $pendaftaran->uuid }}">
@@ -78,7 +78,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <a href="{{ route('pendaftaran') }}" class="btn btn-link link-secondary btn-3"> Cancel </a>
+                    <a href="{{ route('admin.pendaftaran') }}" class="btn btn-link link-secondary btn-3"> Cancel </a>
                     <button type="submit" class="btn btn-primary btn-5 ms-auto">
                         <!-- Download SVG icon from http://tabler.io/icons/icon/plus -->
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"

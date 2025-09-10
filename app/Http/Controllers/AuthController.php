@@ -16,15 +16,15 @@ class AuthController extends Controller
     {
         $credentials = $request->validated();
 
-        // Attempt login against default guard (web) using users provider
-        if (Auth::attempt(['username' => $credentials['username'], 'password' => $credentials['password']])) {
+        // Try admin login first (admin guard)
+        if (Auth::guard('admin')->attempt(['username' => $credentials['username'], 'password' => $credentials['password']])) {
             $request->session()->regenerate();
+            return redirect()->route('admin.pendaftaran');
+        }
 
-            $user = Auth::user();
-            // Redirect by role (Spatie)
-            if ($user->hasRole('Admin')) {
-                return redirect()->route('admin.pendaftaran');
-            }
+        // Try user login (web guard)
+        if (Auth::guard('web')->attempt(['username' => $credentials['username'], 'password' => $credentials['password']])) {
+            $request->session()->regenerate();
             return redirect()->route('pendaftaran');
         }
 
@@ -48,7 +48,9 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
-        Auth::logout();
+        // Logout from both guards
+        Auth::guard('web')->logout();
+        Auth::guard('admin')->logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();

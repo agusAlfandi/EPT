@@ -19,8 +19,8 @@ class JadwalFactory extends Factory
         return [
             'uuid' => $this->faker->uuid(),
             'nama_kegiatan' => $this->faker->sentence(3),
-            'tanggal' => $this->faker->date(),
-            'waktu' => $this->faker->time(),
+            'tanggal' => $this->faker->dateTime(),
+            // 'waktu' => $this->faker->time(),
             'lokasi' => $this->faker->address(),
             'keterangan' => $this->faker->sentence(),
         ];
