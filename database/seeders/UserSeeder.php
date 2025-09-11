@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use App\Models\Admin;
+use Illuminate\Support\Str;
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
@@ -17,6 +18,7 @@ class UserSeeder extends Seeder
         User::factory(10)->create();
         // Create peserta user with web guard role
         $peserta = User::firstOrCreate([
+            'uuid' => Str::uuid()->toString(),
             'name' => fake()->name(),
             'username' => 'Peserta',
             'email_verified_at' => now(),

@@ -153,7 +153,7 @@
                         header: "Delete",
                         width: 100,
                         template: function(obj) {
-                            return `<form method="POST" action="/pendaftaran/${obj.uuid}" onsubmit="return confirm('Are you sure you want to delete this entry?');">
+                            return `<form method="POST" action="/admin-pendaftaran/${obj.uuid}" onsubmit="return confirm('Are you sure you want to delete this entry?');">
                                             <input type="hidden" name="_token" value='${window.Laravel.csrfToken}'>
                                             <input type="hidden" name="_method" value="POST">
                                             <button type="submit" class="btn btn-danger btn-sm">Delete</button>
@@ -233,29 +233,29 @@
                                     <h5 class="modal-title">New Daftar</h5>
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
-                                <form action="{{ route('pendaftaran.store') }}" method="post" autocomplete="off" novalidate>
+                                <form id="form-create-peserta" action="{{ route('admin.pendaftaran.store') }}" method="post" autocomplete="off" novalidate>
                                     @csrf
                                     <div class="modal-body">
                                         <div class="mb-3">
                                             <label class="form-label">Name</label>
-                                            <input type="text" class="form-control" name="nama" placeholder="Your daftar name" />
+                                            <input type="text" class="form-control" name="nama" placeholder="Your daftar name" required />
                                         </div>
                                         <div class="row">
                                             <div class="col-lg-6">
                                                 <div class="mb-3">
                                                     <label class="form-label">Tempat lahir</label>
-                                                    <input type="text" class="form-control" name="tempat_lahir" placeholder="Your tempat lahir" />
+                                                    <input type="text" class="form-control" name="tempat_lahir" placeholder="Your tempat lahir" required />
                                                 </div>
                                             </div>
                                             <div class="col-lg-6">
                                                 <div class="mb-3">
                                                     <label class="form-label">Tanggal lahir</label>
-                                                    <input type="date" class="form-control" name="tanggal_lahir" />
+                                                    <input type="date" class="form-control" name="tanggal_lahir" required />
                                                 </div>
                                             </div>
                                             <div class="mb-3">
                                                 <label class="form-label">Jenis Kelamin</label>
-                                                <select class="form-select" name="jenis_kelamin">
+                                                <select class="form-select" name="jenis_kelamin" required>
                                                     <option value="" selected disabled>-- Pilih Jenis Kelamin --</option>
                                                     <option value="L">Laki-laki</option>
                                                     <option value="P">Perempuan</option>
@@ -263,23 +263,23 @@
                                             </div>
                                             <div class="mb-3">
                                                 <label class="form-label">Alamat</label>
-                                                <textarea class="form-control" rows="2" name="alamat"></textarea>
+                                                <textarea class="form-control" rows="2" name="alamat" required></textarea>
                                             </div>
                                             <div class="mb-3">
                                                 <label class="form-label">No. Telepon</label>
-                                                <input type="text" class="form-control" name="no_telepon" />
+                                                <input type="text" class="form-control" name="no_telepon" required />
                                             </div>
                                             <div class="mb-3">
                                                 <label class="form-label">Asal Sekolah</label>
-                                                <input type="text" class="form-control" name="asal_sekolah" />
+                                                <input type="text" class="form-control" name="asal_sekolah" required />
                                             </div>
                                             <div class="mb-3">
                                                 <label class="form-label">Email</label>
-                                                <input type="email" class="form-control" name="email" />
+                                                <input type="email" class="form-control" name="email" required />
                                             </div>
                                             <div class="mb-3">
                                                 <label class="form-label">Pendidikan Terakhir</label>
-                                                <select class="form-select" name="pendidikan_terakhir">
+                                                <select class="form-select" name="pendidikan_terakhir" required>
                                                     <option value="" selected disabled>-- Pilih Pendidikan Terakhir --</option>
                                                     <option value="SD">SD</option>
                                                     <option value="SMP">SMP</option>
@@ -294,7 +294,7 @@
                                             </div>
                                             <div class="mb-3">
                                                 <label class="form-label">Program Studi</label>
-                                                <input type="text" class="form-control" name="program_studi" />
+                                                <input type="text" class="form-control" name="program_studi" required />
                                             </div>
                                         </div>
                                     </div>
@@ -321,6 +321,19 @@
                 modal = document.getElementById('modal-create-peserta');
             }
             $(modal).modal('show');
+
+             // Add required validation for modal form
+            setTimeout(function() {
+                const form = document.getElementById('form-create-peserta');
+                if (form) {
+                    form.addEventListener('submit', function(e) {
+                        if (!form.checkValidity()) {
+                            e.preventDefault();
+                            form.reportValidity();
+                        }
+                    });
+                }
+            }, 500);
         });
 
     </script>

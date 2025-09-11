@@ -207,24 +207,24 @@
                                     <h5 class="modal-title">New Daftar</h5>
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
-                                <form action="{{ route('admin.jadwal.store') }}" method="post" autocomplete="off" novalidate>
+                                <form id="form-create-jadwal" action="{{ route('admin.jadwal.store') }}" method="post" autocomplete="off" novalidate>
                                     @csrf
                                     <div class="modal-body">
                                         <div class="mb-3">
                                             <label class="form-label">Nama Kegiatan</label>
-                                            <input type="text" class="form-control" name="nama_kegiatan" placeholder="Your nama kegiatan" />
+                                            <input type="text" class="form-control" name="nama_kegiatan" placeholder="Your nama kegiatan" required />
                                         </div>
                                         <div class="mb-3">
                                             <label class="form-label">Tanggal</label>
-                                            <input type="datetime-local" class="form-control" name="tanggal" placeholder="Your tanggal" />
+                                            <input type="datetime-local" class="form-control" name="tanggal" placeholder="Your tanggal" required />
                                         </div>
                                         <div class="mb-3">
                                             <label class="form-label">Lokasi</label>
-                                            <input type="text" class="form-control" name="lokasi" placeholder="Lokasi" />
+                                            <input type="text" class="form-control" name="lokasi" placeholder="Lokasi" required />
                                         </div>
                                         <div class="mb-3">
                                                 <label class="form-label">Keterangan</label>
-                                                <textarea class="form-control" name="keterangan"></textarea>
+                                                <textarea class="form-control" required name="keterangan"></textarea>
                                         </div>
                                         </div>
                                     <div class="modal-footer">
@@ -250,6 +250,19 @@
                 modal = document.getElementById('modal-create-peserta');
             }
             $(modal).modal('show');
+
+             // Add required validation for modal form
+            setTimeout(function() {
+                const form = document.getElementById('form-create-jadwal');
+                if (form) {
+                    form.addEventListener('submit', function(e) {
+                        if (!form.checkValidity()) {
+                            e.preventDefault();
+                            form.reportValidity();
+                        }
+                    });
+                }
+            }, 500);
         });
 
     </script>

@@ -233,47 +233,47 @@
             <ul class="navbar-nav pt-lg-3">
 
                 @can('view pendaftaran admin')
-                {{-- @if(auth('admin')->check() && auth('admin')->user()->can('view pendaftaran admin')) --}}
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('admin.pendaftaran') ? 'active' : '' }}"
-                        href="{{ route('admin.pendaftaran') }}">
-                        <span
-                            class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                viewBox="0 0 24 24" fill="currentColor"
-                                class="icon icon-tabler icons-tabler-filled icon-tabler-file-description">
-                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                <path
-                                    d="M12 2l.117 .007a1 1 0 0 1 .876 .876l.007 .117v4l.005 .15a2 2 0 0 0 1.838 1.844l.157 .006h4l.117 .007a1 1 0 0 1 .876 .876l.007 .117v9a3 3 0 0 1 -2.824 2.995l-.176 .005h-10a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-14a3 3 0 0 1 2.824 -2.995l.176 -.005zm3 14h-6a1 1 0 0 0 0 2h6a1 1 0 0 0 0 -2m0 -4h-6a1 1 0 0 0 0 2h6a1 1 0 0 0 0 -2" />
-                                <path d="M19 7h-4l-.001 -4.001z" />
-                            </svg></span>
-                        <span class="nav-link-title">Manage Pendaftaran </span>
-                    </a>
-                </li>
-                {{-- @endif --}}
+                    {{-- @if (auth('admin')->check() && auth('admin')->user()->can('view pendaftaran admin')) --}}
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('admin.pendaftaran') ? 'active' : '' }}"
+                            href="{{ route('admin.pendaftaran') }}">
+                            <span
+                                class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="currentColor"
+                                    class="icon icon-tabler icons-tabler-filled icon-tabler-file-description">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path
+                                        d="M12 2l.117 .007a1 1 0 0 1 .876 .876l.007 .117v4l.005 .15a2 2 0 0 0 1.838 1.844l.157 .006h4l.117 .007a1 1 0 0 1 .876 .876l.007 .117v9a3 3 0 0 1 -2.824 2.995l-.176 .005h-10a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-14a3 3 0 0 1 2.824 -2.995l.176 -.005zm3 14h-6a1 1 0 0 0 0 2h6a1 1 0 0 0 0 -2m0 -4h-6a1 1 0 0 0 0 2h6a1 1 0 0 0 0 -2" />
+                                    <path d="M19 7h-4l-.001 -4.001z" />
+                                </svg></span>
+                            <span class="nav-link-title">Manage Pendaftaran </span>
+                        </a>
+                    </li>
+                    {{-- @endif --}}
                 @endcan
 
                 @can('view pendaftaran')
-                {{-- @if(auth('web')->check() && auth('web')->user()->can('view pendaftaran')) --}}
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('pendaftaran') ? 'active' : '' }}"
-                        href="{{ route('pendaftaran') }}">
-                        <span
-                            class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="icon icon-tabler icons-tabler-outline icon-tabler-pencil">
-                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
-                                <path d="M13.5 6.5l4 4" />
-                            </svg></span>
-                        <span class="nav-link-title"> Pendaftaran Peserta </span>
-                    </a>
-                </li>
+                    {{-- @if (auth('web')->check() && auth('web')->user()->can('view pendaftaran')) --}}
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('pendaftaran') ? 'active' : '' }}"
+                            href="{{ route('pendaftaran') }}">
+                            <span
+                                class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    class="icon icon-tabler icons-tabler-outline icon-tabler-pencil">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+                                    <path d="M13.5 6.5l4 4" />
+                                </svg></span>
+                            <span class="nav-link-title"> Pendaftaran Peserta </span>
+                        </a>
+                    </li>
                 @endcan
 
-                {{-- @if(auth('admin')->check() && auth('admin')->user()->can('view admin'))
+                {{-- @if (auth('admin')->check() && auth('admin')->user()->can('view admin'))
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#sidebar-authentication" data-bs-toggle="dropdown" data-bs-auto-close="false" role="button" aria-expanded="false">
                         <span class="nav-link-icon d-md-none d-lg-inline-block">
@@ -287,7 +287,7 @@
                         <span class="nav-link-title">Admin</span>
                     </a>
                     <div class="dropdown-menu">
-                        @if(auth('admin')->check() && auth('admin')->user()->can('view admin'))
+                        @if (auth('admin')->check() && auth('admin')->user()->can('view admin'))
                         <a class="dropdown-item" href="{{ route('admin.index') }}">
                             <span class="nav-link-icon d-md-none d-lg-inline-block">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-users">
@@ -305,56 +305,78 @@
                 </li>
                 @endif --}}
 
-             {{-- <li class="nav-item"> --}}
-                @if(auth('admin')->check() && auth('admin')->user()->can('view jadwal'))
-                {{-- @can('view jadwal') --}}
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('jadwal.admin') ? 'active' : '' }}"
-                        href="{{ route('jadwal.admin') }}">
-                        <span
-                            class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="icon icon-tabler icons-tabler-outline icon-tabler-calendar">
-                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                <path
-                                    d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" />
-                                <path d="M16 3v4" />
-                                <path d="M8 3v4" />
-                                <path d="M4 11h16" />
-                                <path d="M11 15h1" />
-                                <path d="M12 15v3" />
-                            </svg></span>
-                        <span class="nav-link-title"> Jadwal </span>
-                    </a>
-                </li>
-                {{-- @endcan --}}
+                {{-- <li class="nav-item"> --}}
+                @if (auth('admin')->check() && auth('admin')->user()->can('view jadwal'))
+                    {{-- @can('view jadwal') --}}
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('jadwal.admin') ? 'active' : '' }}"
+                            href="{{ route('jadwal.admin') }}">
+                            <span
+                                class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    class="icon icon-tabler icons-tabler-outline icon-tabler-calendar">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path
+                                        d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" />
+                                    <path d="M16 3v4" />
+                                    <path d="M8 3v4" />
+                                    <path d="M4 11h16" />
+                                    <path d="M11 15h1" />
+                                    <path d="M12 15v3" />
+                                </svg></span>
+                            <span class="nav-link-title"> Jadwal </span>
+                        </a>
+                    </li>
+                    {{-- @endcan --}}
+
+
                 @else
-                {{-- @can('view jadwal') --}}
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('jadwal.peserta') ? 'active' : '' }}"
-                        href="{{ route('jadwal.peserta') }}">
-                        <span
-                            class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="icon icon-tabler icons-tabler-outline icon-tabler-calendar">
-                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                <path
-                                    d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" />
-                                <path d="M16 3v4" />
-                                <path d="M8 3v4" />
-                                <path d="M4 11h16" />
-                                <path d="M11 15h1" />
-                                <path d="M12 15v3" />
-                            </svg></span>
-                        <span class="nav-link-title"> Jadwal </span>
-                    </a>
-                </li>
-                {{-- @endcan --}}
+                    {{-- @can('view jadwal') --}}
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('jadwal.peserta') ? 'active' : '' }}"
+                            href="{{ route('jadwal.peserta') }}">
+                            <span
+                                class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    class="icon icon-tabler icons-tabler-outline icon-tabler-calendar">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path
+                                        d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" />
+                                    <path d="M16 3v4" />
+                                    <path d="M8 3v4" />
+                                    <path d="M4 11h16" />
+                                    <path d="M11 15h1" />
+                                    <path d="M12 15v3" />
+                                </svg></span>
+                            <span class="nav-link-title"> Jadwal </span>
+                        </a>
+                    </li>
+                    {{-- @endcan --}}
                 @endif
+
+                @can('view user')
+                    {{-- @if (auth('admin')->check() && auth('admin')->user()->can('view user')) --}}
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('user.index') ? 'active' : '' }}"
+                            href="{{ route('user.index') }}">
+                            <span
+                                class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="currentColor"
+                                    class="icon icon-tabler icons-tabler-filled icon-tabler-user">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M12 2a5 5 0 1 1 -5 5l.005 -.217a5 5 0 0 1 4.995 -4.783z" />
+                                    <path
+                                        d="M14 14a5 5 0 0 1 5 5v1a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-1a5 5 0 0 1 5 -5h4z" />
+                                </svg></span>
+                            <span class="nav-link-title"> User </span>
+                        </a>
+                    </li>
+                    @endcan
                 {{-- </li> --}}
                 {{-- <li class="nav-item dropdown">
                 <a

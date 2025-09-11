@@ -20,6 +20,7 @@ class User extends Authenticatable
      */
      protected $guard_name = 'web';
     protected $fillable = [
+        'uuid',
         'name',
         'username',
         'email',

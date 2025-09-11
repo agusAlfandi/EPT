@@ -29,10 +29,10 @@
             @csrf
           <div class="card-body">
             <h2 class="h2 text-center mb-4">Create new account</h2>
-            {{-- <div class="mb-3">
+            <div class="mb-3">
               <label class="form-label">Name</label>
               <input type="text" class="form-control" placeholder="Enter name" name="name" required />
-            </div> --}}
+            </div>
             <div class="mb-3">
               <label class="form-label">Username</label>
               <input type="text" name="username" class="form-control" placeholder="Enter username" required />

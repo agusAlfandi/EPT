@@ -1,16 +1,23 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\PendaftaranController;
+use App\Http\Middleware\RedirectIfAuthenticated;
 use App\Http\Controllers\JadwalPesertaController;
 
 // guest routes
-Route::middleware('guest')->group(function () {
+Route::middleware([RedirectIfAuthenticated::class])->group(function () {
     Route::get('/', function () {
-    return view('auth.login');
+        return view('auth.login');
+    });
+
+    Route::get('/login', function () {
+        return view('auth.login');
     })->name('login');
 
     Route::post('/login', [AuthController::class, 'login'])->name('auth.login');
@@ -21,13 +28,13 @@ Route::middleware('guest')->group(function () {
 });
 
 // authenticated routes
-Route::middleware('auth')->group(function () {
+Route::middleware('auth:web')->group(function () {
     Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+});
 
-//     Route::get('/admin-pendaftaran', function () {
-//     return view('admin.pendaftaran');
-// })->name('admin.pendaftaran');
-
+// admin logout
+Route::middleware('auth:admin')->group(function () {
+    Route::get('/admin-logout', [AuthController::class, 'logout'])->name('admin.logout');
 });
 
 // Pendaftaran routes peserta (web guard)
@@ -43,6 +50,7 @@ Route::middleware('auth:web')->group(function () {
 // Admin routes (admin guard)
 Route::middleware('auth:admin')->group(function () {
     Route::get('/admin-pendaftaran', [AdminController::class, 'index'])->name('admin.pendaftaran');
+    Route::post('/admin-pendaftaran', [AdminController::class, 'store'])->name('admin.pendaftaran.store');
     Route::get('/admin-pendaftaran/{uuid}/edit', [AdminController::class, 'edit'])->name('admin.pendaftaran.edit');
     Route::put('/admin-pendaftaran/{uuid}', [AdminController::class, 'update'])->name('admin.pendaftaran.update');
     Route::post('/admin-pendaftaran/{uuid}', [AdminController::class, 'destroy'])->name('admin.pendaftaran.destroy');
@@ -60,4 +68,13 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::get('/jadwal/{id}/edit', [JadwalController::class, 'edit'])->name('admin.jadwal.edit');
     Route::put('/jadwal/{id}', [JadwalController::class, 'update'])->name('admin.jadwal.update');
     Route::post('/jadwal/{id}', [JadwalController::class, 'destroy'])->name('admin.jadwal.destroy');
+});
+
+// Routes user
+Route::group(['middleware' => ['auth:admin']], function () {
+    Route::get('/user', [UserController::class, 'index'])->name('user.index');
+    Route::post('/user', [UserController::class, 'store'])->name('user.store');
+    Route::get('/user/{id}/edit', [UserController::class, 'edit'])->name('user.edit');
+    Route::put('/user/{id}', [UserController::class, 'update'])->name('user.update');
+    Route::post('/user/{id}', [UserController::class, 'destroy'])->name('user.destroy');
 });

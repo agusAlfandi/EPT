@@ -24,6 +24,7 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
+            'uuid' => Str::uuid()->toString(),
             'name' => fake()->name(),
             'username' => fake()->unique()->numerify('user#####'),
             'email' => fake()->unique()->safeEmail(),

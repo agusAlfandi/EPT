@@ -4,7 +4,7 @@
               <div class="col">
                 <!-- Page pre-title -->
                 <div class="page-pretitle">Overview</div>
-                <h2 class="page-title">Fluid vertical layout</h2>
+                <h2 class="page-title">EPT</h2>
               </div>
               <!-- Page title actions -->
               <div class="col-auto ms-auto d-print-none">
@@ -42,7 +42,7 @@
               <a href="#" class="nav-link d-flex lh-1 p-0 px-2" data-bs-toggle="dropdown" aria-label="Open user menu">
                 <span class="avatar avatar-sm" style="background-image: url(./static/avatars/000m.jpg)"> </span>
                 <div class="d-none d-xl-block ps-2">
-                                    <div>
+                <div>
                     @if(auth('admin')->check())
                       {{ auth('admin')->user()->nama }}
                     @elseif(auth('web')->check())
@@ -58,7 +58,11 @@
                 <a href="#" class="dropdown-item">Feedback</a>
                 <div class="dropdown-divider"></div>
                 <a href="./settings.html" class="dropdown-item">Settings</a>
-                <a href="{{ route('logout') }}" class="dropdown-item">Logout</a>
+                @if(auth('admin')->check())
+                  <a href="{{ route('admin.logout') }}" class="dropdown-item">Logout</a>
+                @elseif(auth('web')->check())
+                  <a href="{{ route('logout') }}" class="dropdown-item">Logout</a>
+                @endif
               </div>
             </div>
 

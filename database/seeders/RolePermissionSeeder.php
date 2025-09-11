@@ -31,6 +31,11 @@ class RolePermissionSeeder extends Seeder
         Permission::firstOrCreate(['name' => 'delete jadwal', 'guard_name' => 'admin']);
         Permission::firstOrCreate(['name' => 'view jadwal', 'guard_name' => 'admin']);
 
+        Permission::firstOrCreate(['name' => 'create user', 'guard_name' => 'admin']);
+        Permission::firstOrCreate(['name' => 'edit user', 'guard_name' => 'admin']);
+        Permission::firstOrCreate(['name' => 'delete user', 'guard_name' => 'admin']);
+        Permission::firstOrCreate(['name' => 'view user', 'guard_name' => 'admin']);
+
          Permission::firstOrCreate(['name' => 'create jadwal', 'guard_name' => 'web']);
         Permission::firstOrCreate(['name' => 'edit jadwal', 'guard_name' => 'web']);
         Permission::firstOrCreate(['name' => 'delete jadwal', 'guard_name' => 'web']);
@@ -39,6 +44,6 @@ class RolePermissionSeeder extends Seeder
         Role::firstOrCreate(['name' => 'Peserta', 'guard_name' => 'web'])->givePermissionTo(['create pendaftaran', 'edit pendaftaran', 'delete pendaftaran', 'view pendaftaran', 'view jadwal']);
 
         // Roles for 'admin' guard
-        Role::firstOrCreate(['name' => 'Admin', 'guard_name' => 'admin'])->givePermissionTo(['create pendaftaran admin', 'edit pendaftaran admin', 'delete pendaftaran admin', 'view pendaftaran admin', 'create jadwal', 'edit jadwal', 'delete jadwal', 'view jadwal']);
+        Role::firstOrCreate(['name' => 'Admin', 'guard_name' => 'admin'])->givePermissionTo(['create pendaftaran admin', 'edit pendaftaran admin', 'delete pendaftaran admin', 'view pendaftaran admin', 'create jadwal', 'edit jadwal', 'delete jadwal', 'view jadwal', 'create user', 'edit user', 'delete user', 'view user']);
     }
 }

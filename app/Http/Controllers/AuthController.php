@@ -37,13 +37,17 @@ class AuthController extends Controller
     {
         $credentials = $request->validated();
         $user = User::create([
+            'name' => $credentials['name'],
             'username' => $credentials['username'],
             'password' => Hash::make($credentials['password']),
         ]);
 
+        // Assign peserta role automatically
+        $user->assignRole('peserta');
+
         Auth::login($user);
 
-        return redirect()->route('dashboard');
+        return redirect()->route('pendaftaran');
     }
 
     public function logout(Request $request)
