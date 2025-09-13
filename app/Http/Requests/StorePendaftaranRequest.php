@@ -24,14 +24,17 @@ class StorePendaftaranRequest extends FormRequest
         return [
             'user_id' => 'nullable|exists:users,id',
             // 'uuid' => 'required|uuid|unique:pendaftarans,uuid',
-            'nama' => 'required|string|max:255',
+            'name' => 'required|string|max:255',
             'tempat_lahir' => 'required|string|max:255',
             'tanggal_lahir' => 'required|date',
             'jenis_kelamin' => 'required|string|in:L,P',
             'alamat' => 'required|string',
             'no_telepon' => 'required|string',
-            'asal_sekolah' => 'required|string|max:255',
-            'program_studi' => 'required|string|max:255',
+            'instansi' => 'required|string|max:255',
+            'kategori' => 'required|string',
+            'program_studi' => 'nullable|string|max:255',
+            'nim' => 'nullable|string|max:50',
+            'kelas' => 'nullable|string',
             'email' => 'required|email|unique:pendaftarans,email',
         ];
     }

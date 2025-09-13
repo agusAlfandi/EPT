@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Models\Pendaftaran;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
@@ -11,40 +12,19 @@ use App\Http\Requests\SearchRequest;
 use App\Http\Requests\StorePendaftaranRequest;
 use App\Http\Requests\UpdatePendaftaranRequest;
 
-class PendaftaranController extends Controller
+class PesertaController extends Controller
 {
     public function index(SearchRequest $request)
     {
-        $validated = $request->validated();
-        $keyword = $validated['nama'] ?? '';
-        $jenisKelamin = $validated['jenis_kelamin'] ?? '';
-        $query = Pendaftaran::query();
-        $query->where('user_id', auth()->id());
-
-        if ($keyword) {
-            $query->where(function($q) use ($keyword) {
-                $q->where('nama', 'like', '%' . $keyword . '%')
-                  ->orWhere('tempat_lahir', 'like', '%' . $keyword . '%')
-                  ->orWhere('tanggal_lahir', 'like', '%' . $keyword . '%')
-                  ->orWhere('alamat', 'like', '%' . $keyword . '%')
-                  ->orWhere('no_telepon', 'like', '%' . $keyword . '%')
-                  ->orWhere('asal_sekolah', 'like', '%' . $keyword . '%')
-                  ->orWhere('program_studi', 'like', '%' . $keyword . '%')
-                  ->orWhere('email', 'like', '%' . $keyword . '%');
-            });
-        }
-        if ($jenisKelamin) {
-            $query->where('jenis_kelamin', $jenisKelamin);
-        }
-
-        $pendaftarans = $query->orderBy('updated_at', 'desc')->paginate(20);
-        return view('peserta.pendaftaran', compact('pendaftarans'));
+        // Ambil user yang sedang login
+        $user = auth()->user();
+        return view('peserta.profile', compact('user'));
     }
 
     public function store(StorePendaftaranRequest $request)
     {
         $credentials = $request->validated();
-        Log::info($credentials);
+        // Log::info($credentials);
         try {
             // Simulate an error for demonstration purposes
             // throw new \Exception('Simulated exception');
@@ -81,9 +61,9 @@ class PendaftaranController extends Controller
             // Simulate an error for demonstration purposes
             // throw new \Exception('Simulated exception');
             $pendaftaran->update($credentials);
-            Log::info('Update successful');
+            // Log::info('Update successful');
         } catch (\Exception $e) {
-            Log::error('Error updating Pendaftaran: ' . $e->getMessage());
+            // Log::error('Error updating Pendaftaran: ' . $e->getMessage());
             return redirect()->route('pendaftaran')->with('error', 'Failed to update Pendaftaran. Please try again.');
         }
         // $pendaftaran->update($credentials);

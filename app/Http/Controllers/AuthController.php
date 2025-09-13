@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Http\Requests\AuthLoginRequest;
 use App\Http\Requests\AuthRegisterRequest;
+use App\Models\Pendaftaran;
 
 class AuthController extends Controller
 {
@@ -25,7 +26,7 @@ class AuthController extends Controller
         // Try user login (web guard)
         if (Auth::guard('web')->attempt(['username' => $credentials['username'], 'password' => $credentials['password']])) {
             $request->session()->regenerate();
-            return redirect()->route('pendaftaran');
+            return redirect()->route('profile');
         }
 
         return back()->withErrors([
@@ -33,13 +34,32 @@ class AuthController extends Controller
         ])->onlyInput('username');
     }
 
-    public function register(AuthRegisterRequest $request)
+    public function register(Request $request)
     {
-        $credentials = $request->validated();
+        // dd($request->all());
+        $uuid = \Illuminate\Support\Str::uuid()->toString();
         $user = User::create([
-            'name' => $credentials['name'],
-            'username' => $credentials['username'],
-            'password' => Hash::make($credentials['password']),
+            'uuid' => $uuid,
+            'name' => $request['name'],
+            'username' => $request['username'],
+            'password' => Hash::make($request['password']),
+        ]);
+
+        Pendaftaran::create([
+            'user_id' => $user->id, // harus integer
+            'uuid' => $uuid,        // relasi UUID
+            'name' => $request['name'],
+            'tempat_lahir' => $request['tempat_lahir'] ?? '',
+            'tanggal_lahir' => $request['tanggal_lahir'] ?? now(),
+            'jenis_kelamin' => $request['jenis_kelamin'] ?? '',
+            'alamat' => $request['alamat'] ?? '',
+            'no_telepon' => $request['no_telepon'] ?? '',
+            'instansi' => $request['instansi'] ?? '',
+            'email' => $request['email'] ?? '',
+            'kategori' => $request['kategori'] ?? '',
+            'program_studi' => $request['program_studi'] ?? '',
+            'nim' => $request['nim'] ?? '',
+            'kelas' => $request['kelas'] ?? '',
         ]);
 
         // Assign peserta role automatically
@@ -47,7 +67,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('pendaftaran');
+        return redirect()->route('profile');
     }
 
     public function logout(Request $request)

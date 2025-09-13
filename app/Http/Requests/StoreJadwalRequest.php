@@ -22,8 +22,9 @@ class StoreJadwalRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nama_kegiatan' => 'required|string|max:255',
-            'tanggal' => 'required|date',
+            'judul_jadwal' => 'required|string|max:255',
+            'tgl_awal' => 'required|date',
+            'tgl_akhir' => 'required|date',
             'lokasi' => 'required|string|max:255',
             'keterangan' => 'nullable|string|max:500',
         ];

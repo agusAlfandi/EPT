@@ -27,7 +27,7 @@
     <link href="/assets/css/tabler-marketing.css?1756745708" rel="stylesheet" />
     <link href="/assets/css/tabler-themes.css?1756745708" rel="stylesheet" />
     {{-- <link rel="stylesheet" href="/assets/css/style.css"> --}}
-    {{-- <link rel="stylesheet" href="/assets/libs/webix.css"> --}}
+    <link rel="stylesheet" href="/assets/libs/webix.css">
     <link rel="stylesheet" href="/assets/libs/webix.min.css">
     <!-- END PLUGINS STYLES -->
     <!-- BEGIN DEMO STYLES -->
@@ -73,6 +73,7 @@
     </div>
 
     <!-- BEGIN PAGE LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="/assets/libs/apexcharts/dist/apexcharts.min.js?1756745708" defer></script>
     <script src="/assets/libs/jsvectormap/dist/jsvectormap.min.js?1756745708" defer></script>
     <script src="/assets/libs/jsvectormap/dist/maps/world.js?1756745708" defer></script>
@@ -81,10 +82,10 @@
     <!-- BEGIN GLOBAL MANDATORY SCRIPTS -->
     <script src="/assets/js/tabler.min.js?1756745708" defer></script>
     <script src="/assets/libs/jquery-3.7.1.min.js"></script>
-    <script src="/assets/libs/underscore-umd.js"></script>
+    <script src="/assets/libs/underscore.js"></script>
     {{-- <script src="/assets/libs/backbone.js"></script> --}}
-    <script src="/assets/libs/webix.min.js"></script>
-    {{-- <script src="/assets/libs/webix.js"></script> --}}
+    {{-- <script src="/assets/libs/webix.min.js"></script> --}}
+    <script src="/assets/libs/webix.js"></script>
 
   </body>
 </html>

@@ -12,9 +12,19 @@ class Jadwal extends Model
 
     protected $fillable = [
         'uuid',
-        'nama_kegiatan',
-        'tanggal',
+        'judul_jadwal',
+        'tgl_awal',
+        'tgl_akhir',
         'lokasi',
         'keterangan',
     ];
+
+    public function pesertas()
+    {
+        return $this->belongsToMany(User::class, 'jadwal_listpeserta', 'jadwal_id', 'peserta_id');
+    }
+    public function listPesertas()
+    {
+        return $this->hasMany(ListPeserta::class, 'jadwal_id');
+    }
 }

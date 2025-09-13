@@ -13,14 +13,17 @@ class Pendaftaran extends Model
     protected $fillable = [
         'user_id',
         'uuid',
-        'nama',
+        'name',
         'tempat_lahir',
         'tanggal_lahir',
         'jenis_kelamin',
         'alamat',
         'no_telepon',
-        'asal_sekolah',
-        'program_studi',
+        'instansi',
         'email',
+        'kategori',
+        'program_studi',
+        'nim',
+        'kelas',
     ];
 }

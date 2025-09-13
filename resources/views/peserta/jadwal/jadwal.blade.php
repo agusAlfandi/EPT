@@ -95,8 +95,8 @@
                         },
                     },
                     {
-                        id: "nama_kegiatan",
-                        header: "Nama Kegiatan",
+                        id: "judul_jadwal",
+                        header: "Judul Kegiatan",
                         width: 200
                     },
                     {
@@ -212,7 +212,7 @@
         //                             <div class="modal-body">
         //                                 <div class="mb-3">
         //                                     <label class="form-label">Nama Kegiatan</label>
-        //                                     <input type="text" class="form-control" name="nama_kegiatan" placeholder="Your nama kegiatan" />
+        //                                     <input type="text" class="form-control" name="judul_jadwal" placeholder="Your nama kegiatan" />
         //                                 </div>
         //                                 <div class="mb-3">
         //                                     <label class="form-label">Tanggal</label>

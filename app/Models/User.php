@@ -49,4 +49,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function jadwals()
+    {
+        return $this->belongsToMany(Jadwal::class, 'jadwal_listpeserta', 'peserta_id', 'jadwal_id');
+    }
 }

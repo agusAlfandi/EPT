@@ -17,31 +17,9 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                        <div class="d-flex flex-row align-items-center gap-3">
-                            <h3 class="card-title mb-0" style="margin-right: 24px;">Manage Jadwal</h3>
-                            {{-- search --}}
-                            <form method="GET" action="{{ route('jadwal.admin') }}" class="form-inline d-flex flex-row align-items-center" style="gap: 12px;">
-                                <input class="form-control" type="search" name="nama"
-                                    placeholder="Cari..."
-                                    aria-label="Search" value="{{ request('nama') }}"
-                                    style="border-radius: 5px; min-width: 300px; margin-right: 12px;" />
-                                {{-- <select class="form-select" name="jenis_kelamin" style="min-width:120px; margin-right:12px;">
-                                    <option value="">JK</option>
-                                    <option value="L" {{ request('jenis_kelamin') == 'L' ? 'selected' : '' }}>Laki-laki</option>
-                                    <option value="P" {{ request('jenis_kelamin') == 'P' ? 'selected' : '' }}>Perempuan</option>
-                                </select> --}}
-                                <button class="btn btn-primary" type="submit" style="border-radius: 5px; margin-right: 12px; padding: 6px 20px;">
-                                    <i class="fas fa-search"></i> Cari
-                                </button>
-                                @if (request('nama'))
-                                    <a href="{{ route('jadwal.admin') }}" class="btn btn-secondary" title="Reset Search"
-                                        style="border-radius: 5px; margin-left: 12px; padding: 6px 20px;">
-                                        <i class="fas fa-times"></i> Reset
-                                    </a>
-                                @endif
-                            </form>
-                            {{-- search --}}
-                        </div>
+                    <div class="d-flex flex-row align-items-center gap-3">
+                        <h3 class="card-title mb-0" style="margin-right: 24px;">List Peserta</h3>
+                    </div>
                     <a href="#" id="btn-daftar" class="btn btn-primary btn-5 d-none d-sm-inline-block">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -49,10 +27,8 @@
                             <path d="M12 5l0 14" />
                             <path d="M5 12l14 0" />
                         </svg>
-                        Create Jadwal
+                        Create Peserta
                     </a>
-
-                    {{-- Tombol Edit di Webix datatable, bukan di Blade --}}
                 </div>
 
                 <div class="card-body" style="height: auto; overflow:auto;">
@@ -66,121 +42,199 @@
         window.Laravel = {
             csrfToken: '{{ csrf_token() }}'
         }
-        const jadwals = @json($jadwals);
-        const currentPage = {{ $jadwals->currentPage() }};
-        const perPage = {{ $jadwals->perPage() }};
-        const lastPage = {{ $jadwals->lastPage() }};
 
         document.addEventListener("DOMContentLoaded", function() {
             webix.ui({
-                view: "datatable",
                 container: "webix_datatable",
-                selectable: true,
-                scrollX: true,
-                autoheight: true,
-                columns: [
-                    // ...existing columns...
-                    {
-                        id: "uuid",
-                        header: "",
-                        width: 0,
-                        hidden: true
-                    },
-                    {
-                        header: "No",
-                        width: 50,
-                        css: "center",
-                        template: function(obj, common, value, config, index) {
-                            return ((currentPage - 1) * perPage) + index + 1;
+                rows: [{
+                        view: "datatable",
+                        id: "jadwalTable",
+                        selectable: true,
+                        scrollX: true,
+                        autoheight: true,
+                        pager: "jadwalPager",
+                        onAfterRender: function() {
+                            // Simpan id kolom filter terakhir yang difokuskan user
+                            // if (!window.lastFocusedFilterColumnId) window.lastFocusedFilterColumnId = null;
+                            // var self = this;
+                            // var columns = self.config.columns;
+                            // columns.forEach(function(col) {
+                            //     if (col.header && col.header[1] && col.header[1].content === "serverFilter") {
+                            //         var input = self.getFilter(col.id);
+
+                            //         if (input && !input._focusListenerAdded) {
+                            //             input.addEventListener("focus", function() {
+                            //                 window.lastFocusedFilterColumnId = col.id;
+                            //             });
+                            //             input._focusListenerAdded = true;
+                            //         }
+                            //     }
+                            // });
+                            // // Setelah render, fokuskan ke input filter sesuai id kolom terakhir yang difokuskan user
+                            // if (window.lastFocusedFilterColumnId) {
+                            //     var input = self.getFilter(window.lastFocusedFilterColumnId);
+                            //     // console.log("Focusing input:", window.lastFocusedFilterColumnId, input);
+                            //     if (input) input.focus();
+                            // }
                         },
-                    },
-                    {
-                        id: "nama_kegiatan",
-                        header: "Nama Kegiatan",
-                        width: 200
-                    },
-                    {
-                        id: "tanggal",
-                        header: "Tanggal",
-                        width: 180
-                    },
-                    {
-                        id: "lokasi",
-                        header: "Lokasi",
-                        adjust: true
-                    },
-                    {
-                        id: "keterangan",
-                        header: "Keterangan",
-                        adjust: true
-                    },
-                    {
-                        id: "edit",
-                        header: "Edit",
-                        width: 80,
-                        template: function(obj) {
-                            return `<button class='btn-edit btn btn-warning btn-sm' data-id='${obj.uuid}'>Edit</button>`;
+                        columns: [{
+                                id: "uuid",
+                                header: "",
+                                width: 0,
+                                hidden: true
+                            },
+                            {
+                                header: "No",
+                                width: 50,
+                                css: "center",
+                                template: function(obj, common, value, config, index) {
+                                    var page = $$("jadwalPager").data.page || 1;
+                                    var size = $$("jadwalPager").data.size || 25;
+                                    return ((page - 1) * size) + index + 1;
+                                },
+                            },
+                            {
+                                id: "judul_jadwal",
+                                header: ["Judul Jadwal", {
+                                    content: "serverFilter"
+                                }],
+                                width: 200
+                            },
+                            {
+                                id: "tgl_awal",
+                                header: ["Tanggal Awal", {
+                                    content: "serverFilter"
+                                }],
+                                width: 180
+                            },
+                            {
+                                id: "tgl_akhir",
+                                header: ["Tanggal Akhir", {
+                                    content: "serverFilter"
+                                }],
+                                width: 180
+                            },
+                            {
+                                id: "lokasi",
+                                header: ["Lokasi", {
+                                    content: "serverFilter"
+                                }],
+                                width: 250
+                            },
+                            {
+                                id: "keterangan",
+                                header: ["Keterangan", {
+                                    content: "serverFilter"
+                                }],
+                                width: 150
+                            },
+                            {
+                                id: "edit",
+                                header: "Edit",
+                                width: 80,
+                                template: function(obj) {
+                                    return `<button class='btn-edit btn btn-warning btn-sm' data-id='${obj.uuid}'>Edit</button>`;
+                                }
+                            },
+                            {
+                                id: "detail",
+                                header: "Detail",
+                                width: 100,
+                                template: function(obj) {
+                                    return `<form method="GET" action="/list-peserta/${obj.uuid}">
+                                        <input type="hidden" name="_token" value='${window.Laravel.csrfToken}'>
+                                        <input type="hidden" name="_method" value="GET">
+                                        <button type="submit" class="btn btn-info btn-sm">Detail</button>
+                                        </form>`;
+                                }
+                            },
+                            {
+                                id: "delete",
+                                header: "Delete",
+                                width: 100,
+                                template: function(obj) {
+                                    return `<form method="POST" action="/jadwal/${obj.uuid}" onsubmit="return confirm('Are you sure you want to delete this entry?');">
+                                                    <input type="hidden" name="_token" value='${window.Laravel.csrfToken}'>
+                                                    <input type="hidden" name="_method" value="DELETE">
+                                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                                </form>`;
+                                }
+                            }
+                        ],
+                        url: function(params) {
+                            var page = params && params.start !== undefined ?
+                                Math.floor(params.start / 25) + 1 :
+                                1;
+
+                            let queryParams = new URLSearchParams();
+                            queryParams.append('page', page);
+
+                            // Get all filters
+                            const filterFields = [
+                                "judul_jadwal", "tgl_awal", "tgl_akhir", "lokasi", "keterangan"
+                            ];
+
+                            filterFields.forEach(function(key) {
+                                const filter = this.getFilter(key);
+                                if (filter && filter.value && filter.value.trim() !== '') {
+                                    queryParams.append(key, filter.value.trim());
+                                }
+                            }, this);
+
+                            return webix.ajax().headers({
+                                    'X-CSRF-TOKEN': window.Laravel.csrfToken,
+                                    'Accept': 'application/json',
+                                }).get(`/jadwal?${queryParams.toString()}`)
+                                .then(function(data) {
+                                    var json = data.json();
+                                    window.lastTotalData = json.total;
+                                    // console.log("Fetched data:", json);
+                                    return {
+                                        data: json.data,
+                                        pos: (json.current_page - 1) * json.per_page,
+                                        total_count: json.total
+                                    };
+                                })
+                                .catch((err) => {
+                                    console.log(err);
+                                    alert("Failed to fetch data. Please try again.");
+                                    return {
+                                        data: [],
+                                        pos: 0,
+                                        total_count: 0
+                                    };
+                                });
                         }
                     },
                     {
-                        id: "delete",
-                        header: "Delete",
-                        width: 100,
-                        template: function(obj) {
-                            return `<form method="POST" action="/jadwal/${obj.uuid}" onsubmit="return confirm('Are you sure you want to delete this entry?');">
-                                            <input type="hidden" name="_token" value='${window.Laravel.csrfToken}'>
-                                            <input type="hidden" name="_method" value="POST">
-                                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                                        </form>`;
+                        view: "pager",
+                        id: "jadwalPager",
+                        size: 25,
+                        group: 3,
+                        template: function(obj, common) {
+                            var pagerHtml =
+                                common.first(obj, common) +
+                                " " +
+                                common.prev(obj, common) +
+                                " " +
+                                common.pages(obj, common) +
+                                " " +
+                                common.next(obj, common) +
+                                " " +
+                                common.last(obj, common);
+                            var total = window.lastTotalData || 0;
+                            return (
+                                '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:35px;padding:0 10px;">' +
+                                '<div class="pager-controls">' + pagerHtml + '</div>' +
+                                '<div class="pager-total" style="font-weight:700;color:#333;">Total: ' +
+                                total +
+                                '</div>' +
+                                '</div>'
+                            );
                         }
                     }
-                ],
-                data: jadwals
+                ]
             });
-
-            // Pagination
-            const pagination = document.createElement('div');
-            pagination.className = 'webix-pagination mt-3 d-flex justify-content-end gap-2';
-            const totalInfo = document.createElement('div');
-            totalInfo.className = 'text-muted';
-            totalInfo.innerText = `Total data: {{ $jadwals->total() }}`;
-            const bottomBar = document.createElement('div');
-            bottomBar.className = 'd-flex justify-content-between align-items-center';
-            bottomBar.appendChild(totalInfo);
-            bottomBar.appendChild(pagination);
-            const maxPages = 3;
-            let startPage = Math.max(1, currentPage - Math.floor(maxPages / 2));
-            let endPage = startPage + maxPages - 1;
-            if (endPage > lastPage) {
-                endPage = lastPage;
-                startPage = Math.max(1, endPage - maxPages + 1);
-            }
-            const leftArrow = document.createElement('button');
-            leftArrow.className = 'btn btn-sm btn-outline-primary';
-            leftArrow.innerHTML = '&laquo;';
-            leftArrow.disabled = currentPage === 1;
-            leftArrow.onclick = function() {
-                if (currentPage > 1) window.location.href = `?page=${currentPage - 1}`;
-            };
-            pagination.appendChild(leftArrow);
-            for (let i = startPage; i <= endPage; i++) {
-                const btn = document.createElement('button');
-                btn.className = 'btn btn-sm ' + (i === currentPage ? 'btn-primary' : 'btn-outline-primary');
-                btn.innerText = i;
-                btn.onclick = function() {
-                    window.location.href = `?page=${i}`;
-                };
-                pagination.appendChild(btn);
-            }
-            const rightArrow = document.createElement('button');
-            rightArrow.className = 'btn btn-sm btn-outline-primary';
-            rightArrow.innerHTML = '&raquo;';
-            rightArrow.disabled = currentPage === lastPage;
-            rightArrow.onclick = function() {
-                if (currentPage < lastPage) window.location.href = `?page=${currentPage + 1}`;
-            };
-            pagination.appendChild(rightArrow);
-            document.getElementById('webix_datatable').parentNode.appendChild(bottomBar);
         });
 
         // Event handler tombol edit
@@ -196,11 +250,11 @@
             e.preventDefault();
 
             // Check if modal already exists
-            let modal = document.getElementById('modal-create-peserta');
+            let modal = document.getElementById('modal-create-jadwal');
             if (!modal) {
                 // Create modal dynamically
                 const modalHTML = `
-                    <div class="modal fade" id="modal-create-peserta" tabindex="-1" aria-hidden="true">
+                    <div class="modal fade" id="modal-create-jadwal" tabindex="-1" aria-hidden="true">
                         <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
                             <div class="modal-content">
                                 <div class="modal-header">
@@ -211,13 +265,25 @@
                                     @csrf
                                     <div class="modal-body">
                                         <div class="mb-3">
-                                            <label class="form-label">Nama Kegiatan</label>
-                                            <input type="text" class="form-control" name="nama_kegiatan" placeholder="Your nama kegiatan" required />
+                                            <label class="form-label">Judul Jadwal</label>
+                                            <input type="text" class="form-control" name="judul_jadwal" placeholder="Your judul jadwal" required />
                                         </div>
-                                        <div class="mb-3">
-                                            <label class="form-label">Tanggal</label>
-                                            <input type="datetime-local" class="form-control" name="tanggal" placeholder="Your tanggal" required />
-                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Tanggal Awal</label>
+                                                    <input type="date" class="form-control" name="tgl_awal"
+                                                        placeholder="Your tanggal" required />
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Tanggal Akhir</label>
+                                                    <input type="date" class="form-control" name="tgl_akhir"
+                                                        placeholder="Your tanggal" required />
+                                                </div>
+                                            </div>
+                                         </div>
                                         <div class="mb-3">
                                             <label class="form-label">Lokasi</label>
                                             <input type="text" class="form-control" name="lokasi" placeholder="Lokasi" required />
@@ -247,22 +313,24 @@
 
                 // Add modal to body
                 document.body.insertAdjacentHTML('beforeend', modalHTML);
-                modal = document.getElementById('modal-create-peserta');
-            }
-            $(modal).modal('show');
+                modal = document.getElementById('modal-create-jadwal');
 
-             // Add required validation for modal form
-            setTimeout(function() {
+                // Setup form validation immediately after creating modal
                 const form = document.getElementById('form-create-jadwal');
-                if (form) {
+                if (form && !form._validationSetup) {
                     form.addEventListener('submit', function(e) {
                         if (!form.checkValidity()) {
                             e.preventDefault();
                             form.reportValidity();
                         }
                     });
+                    form._validationSetup = true; // Mark as setup to avoid duplicates
                 }
-            }, 500);
+            }
+
+            // Show modal using Bootstrap's native method
+            const bootstrapModal = new bootstrap.Modal(modal);
+            bootstrapModal.show();
         });
 
     </script>

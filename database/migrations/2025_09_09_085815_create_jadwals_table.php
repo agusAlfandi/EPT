@@ -14,8 +14,9 @@ return new class extends Migration
         Schema::create('jadwals', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->unique();
-            $table->string('nama_kegiatan');
-            $table->datetime('tanggal');
+            $table->string('judul_jadwal');
+            $table->date('tgl_awal');
+            $table->date('tgl_akhir');
             $table->string('lokasi');
             $table->text('keterangan')->nullable();
             $table->timestamps();

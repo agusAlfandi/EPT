@@ -49,7 +49,7 @@
                       {{ auth('web')->user()->name }}
                     @endif
                   </div>
-                  <div class="mt-1 small text-secondary">UI Designer</div>
+                  {{-- <div class="mt-1 small text-secondary">UI Designer</div> --}}
                 </div>
               </a>
               <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">

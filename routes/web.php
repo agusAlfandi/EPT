@@ -6,9 +6,11 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\JadwalController;
+use App\Http\Controllers\PesertaController;
 use App\Http\Controllers\PendaftaranController;
 use App\Http\Middleware\RedirectIfAuthenticated;
 use App\Http\Controllers\JadwalPesertaController;
+use App\Http\Controllers\ListPesertaController;
 
 // guest routes
 Route::middleware([RedirectIfAuthenticated::class])->group(function () {
@@ -39,12 +41,14 @@ Route::middleware('auth:admin')->group(function () {
 
 // Pendaftaran routes peserta (web guard)
 Route::middleware('auth:web')->group(function () {
-    Route::get('/pendaftaran', [PendaftaranController::class, 'index'])->name('pendaftaran');
+    Route::get('/profile', [PesertaController::class, 'index'])->name('profile');
     // Route::get('/pendaftaran/create', [PendaftaranController::class, 'create'])->name('pendaftaran.create');
-    Route::post('/pendaftaran', [PendaftaranController::class, 'store'])->name('pendaftaran.store');
-    Route::get('/pendaftaran/{uuid}/edit', [PendaftaranController::class, 'edit'])->name('pendaftaran.edit');
-    Route::put('/pendaftaran/{uuid}', [PendaftaranController::class, 'update'])->name('pendaftaran.update');
-    Route::post('/pendaftaran/{uuid}', [PendaftaranController::class, 'destroy'])->name('pendaftaran.destroy');
+    // Route::post('/pendaftaran', [PesertaController::class, 'store'])->name('pendaftaran.store');
+    // Route::get('/pendaftaran/{uuid}/edit', [PesertaController::class, 'edit'])->name('pendaftaran.edit');
+    // Route::put('/pendaftaran/{uuid}', [PesertaController::class, 'update'])->name('pendaftaran.update');
+    // Route::post('/pendaftaran/{uuid}', [PesertaController::class, 'destroy'])->name('pendaftaran.destroy');
+
+    Route::put('/user/{uuid}/peserta', [UserController::class, 'update'])->name('user.update.peserta');
 });
 
 // Admin routes (admin guard)
@@ -59,6 +63,7 @@ Route::middleware('auth:admin')->group(function () {
 // Jadwal routes (available to both guards) peserta
 Route::group(['middleware' => ['auth:web']], function () {
     Route::get('/jadwal-peserta', [JadwalPesertaController::class, 'index'])->name('jadwal.peserta');
+
 });
 
 // Jadwal routes (available to both guards) admin
@@ -74,7 +79,15 @@ Route::group(['middleware' => ['auth:admin']], function () {
 Route::group(['middleware' => ['auth:admin']], function () {
     Route::get('/user', [UserController::class, 'index'])->name('user.index');
     Route::post('/user', [UserController::class, 'store'])->name('user.store');
-    Route::get('/user/{id}/edit', [UserController::class, 'edit'])->name('user.edit');
-    Route::put('/user/{id}', [UserController::class, 'update'])->name('user.update');
-    Route::post('/user/{id}', [UserController::class, 'destroy'])->name('user.destroy');
+    Route::get('/user/{uuid}/edit', [UserController::class, 'edit'])->name('user.edit');
+    Route::put('/user/{uuid}', [UserController::class, 'update'])->name('user.update');
+    Route::post('/user/{uuid}', [UserController::class, 'destroy'])->name('user.destroy');
+});
+
+// Route list peserta
+Route::group(['middleware' => ['auth:admin']], function() {
+    Route::get('/list-peserta/{uuid}', [ListPesertaController::class, 'index'])->name('list.peserta');
+    Route::post('/jadwal/{uuid}/add-peserta', [ListPesertaController::class, 'addPeserta'])->name('jadwal.addPeserta');
+    Route::get('/users/list', [ListPesertaController::class, 'getUsers'])->name('users.list');
+    Route::delete('/users/{uuid}', [ListPesertaController::class, 'destroy'])->name('user.destroy');
 });

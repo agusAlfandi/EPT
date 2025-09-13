@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\SearchJadwalRequest;
 use App\Models\Jadwal;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
@@ -11,26 +12,54 @@ use App\Http\Requests\UpdateJadwalRequest;
 
 class JadwalController extends Controller
 {
-    public function index(SearchRequest $request)
+    public function index(SearchJadwalRequest $request)
     {
-        $validated = $request->validated();
-        $keyword = $validated['nama'] ?? '';
-        // $jenisKelamin = $validated['jenis_kelamin'] ?? '';
-        $query = Jadwal::query();
+         // Terima parameter Webix (start/count) atau page/per_page
+        $perPage = (int) $request->input('count', $request->input('per_page', 25));
+        $start = $request->input('start', null);
 
-        if ($keyword) {
-            $query->where(function($q) use ($keyword) {
-                $q->where('nama_kegiatan', 'like', '%' . $keyword . '%')
-                  ->orWhere('tanggal', 'like', '%' . $keyword . '%')
-                  ->orWhere('lokasi', 'like', '%' . $keyword . '%')
-                  ->orWhere('keterangan', 'like', '%' . $keyword . '%');
-            });
+        if ($start !== null) {
+            $page = (int) floor($start / max(1, $perPage)) + 1;
+        } else {
+            $page = (int) $request->input('page', 1);
         }
-        // if ($jenisKelamin) {
-        //     $query->where('jenis_kelamin', $jenisKelamin);
-        // }
 
-        $jadwals = $query->orderBy('updated_at', 'desc')->paginate(20);
+        $jadwal = Jadwal::query();
+
+        if ($request->filled('judul_jadwal')) {
+            $jadwal->where('judul_jadwal', 'like', '%' . $request->input('judul_jadwal') . '%');
+        }
+
+        if ($request->filled('tgl_awal')) {
+            $jadwal->where('tgl_awal', 'like', '%' . $request->input('tgl_awal') . '%');
+        }
+
+         if ($request->filled('tgl_akhir')) {
+            $jadwal->where('tgl_akhir', 'like', '%' . $request->input('tgl_akhir') . '%');
+        }
+
+        if ($request->filled('lokasi')) {
+            $jadwal->where('lokasi', 'like', '%' . $request->input('lokasi') . '%');
+        }
+
+        if ($request->filled('keterangan')) {
+            $jadwal->where('keterangan', 'like', '%' . $request->input('keterangan') . '%');
+        }
+
+        $jadwals = $jadwal->orderBy('updated_at', 'desc')->orderBy('id', 'desc')
+                        ->paginate($perPage, ['*'], 'page', $page);
+
+        // Return JSON for AJAX requests
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'data' => $jadwals->items(),
+                'current_page' => $jadwals->currentPage(),
+                'total' => $jadwals->total(),
+                'per_page' => $jadwals->perPage(),
+                'last_page' => $jadwals->lastPage()
+            ]);
+        }
+
         return view('admin.jadwal.jadwal', compact('jadwals'));
     }
     public function store(StoreJadwalRequest $request)

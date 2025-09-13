@@ -3,9 +3,11 @@
 namespace Database\Seeders;
 
 use App\Models\Admin;
+use App\Models\ListPeserta;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Jadwal;
 
 class DatabaseSeeder extends Seeder
 {
@@ -24,8 +26,8 @@ class DatabaseSeeder extends Seeder
             RolePermissionSeeder::class,
             UserSeeder::class,
             PendaftaranSeeder::class,
-            // AdminSeeder::class,
             JadwalSeeder::class,
+            ListSeeder::class,
         ]);
     }
 }

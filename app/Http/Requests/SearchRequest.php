@@ -22,15 +22,18 @@ class SearchRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "nama" => "nullable|string|max:255",
+            "name" => "nullable|string|max:255",
             "tempat_lahir" => "nullable|string|max:255",
-            "tanggal_lahir" => "nullable|date",
-            "jenis_kelamin" => "nullable|string",
+            "tanggal_lahir" => "nullable|string|max:255",
+            "jenis_kelamin" => "nullable|string|in:L,P,l,p",  // Accept both uppercase and lowercase
             "alamat" => "nullable|string|max:500",
             "no_telepon" => "nullable|string|max:16",
-            "asal_sekolah" => "nullable|string|max:255",
+            "instansi" => "nullable|string|max:255",
+            "email" => "nullable|string|max:255",
+            "kategori" => "nullable|string|max:255",
             "program_studi" => "nullable|string|max:255",
-            "email" => "nullable|email|max:255",
+            "nim" => "nullable|string|max:255",
+            "kelas" => "nullable|string|max:255",
         ];
     }
 }

@@ -15,15 +15,18 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('user_id')->nullable();
             $table->uuid('uuid')->unique();
-            $table->string('nama');
+            $table->string('name');
             $table->string('tempat_lahir');
             $table->date('tanggal_lahir');
             $table->enum('jenis_kelamin', ['L', 'P']);
             $table->text('alamat');
             $table->string('no_telepon');
-            $table->string('asal_sekolah');
-            $table->string('program_studi');
+            $table->string('instansi')->nullable();
             $table->string('email')->unique();
+            $table->string('kategori');
+            $table->string('program_studi')->nullable();
+            $table->string('nim')->nullable();
+            $table->string('kelas')->nullable();
             $table->timestamps();
 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');

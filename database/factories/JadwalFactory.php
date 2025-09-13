@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Jadwal;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,11 +19,19 @@ class JadwalFactory extends Factory
     {
         return [
             'uuid' => $this->faker->uuid(),
-            'nama_kegiatan' => $this->faker->sentence(3),
-            'tanggal' => $this->faker->dateTime(),
-            // 'waktu' => $this->faker->time(),
+            'judul_jadwal' => $this->faker->sentence(3),
+            'tgl_awal' => $this->faker->date(),
+            'tgl_akhir' => $this->faker->date(),
             'lokasi' => $this->faker->address(),
             'keterangan' => $this->faker->sentence(),
         ];
     }
 }
+
+// Seeder JadwalSeeder.php
+$users = \App\Models\User::pluck('id')->toArray();
+Jadwal::all()->each(function($jadwal) use ($users) {
+    // Ambil 2-5 peserta random untuk setiap jadwal
+    $pesertaRandom = collect($users)->random(rand(2,5))->all();
+    $jadwal->pesertas()->attach($pesertaRandom);
+});

@@ -232,7 +232,7 @@
             <!-- BEGIN NAVBAR MENU -->
             <ul class="navbar-nav pt-lg-3">
 
-                @can('view pendaftaran admin')
+                @can('view pendaftaran')
                     {{-- @if (auth('admin')->check() && auth('admin')->user()->can('view pendaftaran admin')) --}}
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('admin.pendaftaran') ? 'active' : '' }}"
@@ -253,22 +253,22 @@
                     {{-- @endif --}}
                 @endcan
 
-                @can('view pendaftaran')
+                @can('view profile')
                     {{-- @if (auth('web')->check() && auth('web')->user()->can('view pendaftaran')) --}}
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('pendaftaran') ? 'active' : '' }}"
-                            href="{{ route('pendaftaran') }}">
+                        <a class="nav-link {{ request()->routeIs('profile') ? 'active' : '' }}"
+                            href="{{ route('profile') }}">
                             <span
                                 class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round"
-                                    class="icon icon-tabler icons-tabler-outline icon-tabler-pencil">
+                                    viewBox="0 0 24 24" fill="currentColor"
+                                    class="icon icon-tabler icons-tabler-filled icon-tabler-user">
                                     <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                    <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
-                                    <path d="M13.5 6.5l4 4" />
+                                    <path d="M12 2a5 5 0 1 1 -5 5l.005 -.217a5 5 0 0 1 4.995 -4.783z" />
+                                    <path
+                                        d="M14 14a5 5 0 0 1 5 5v1a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-1a5 5 0 0 1 5 -5h4z" />
                                 </svg></span>
-                            <span class="nav-link-title"> Pendaftaran Peserta </span>
+                            <span class="nav-link-title"> Profile </span>
                         </a>
                     </li>
                 @endcan
@@ -330,8 +330,6 @@
                         </a>
                     </li>
                     {{-- @endcan --}}
-
-
                 @else
                     {{-- @can('view jadwal') --}}
                     <li class="nav-item">
@@ -376,7 +374,7 @@
                             <span class="nav-link-title"> User </span>
                         </a>
                     </li>
-                    @endcan
+                @endcan
                 {{-- </li> --}}
                 {{-- <li class="nav-item dropdown">
                 <a

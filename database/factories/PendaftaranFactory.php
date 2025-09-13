@@ -19,15 +19,18 @@ class PendaftaranFactory extends Factory
         return [
             'uuid' => (string) \Illuminate\Support\Str::uuid(),
             'user_id' => \App\Models\User::inRandomOrder()->first()->id,
-            'nama' => $this->faker->name(),
+            'name' => $this->faker->name(),
             'tempat_lahir' => $this->faker->city(),
             'tanggal_lahir' => $this->faker->date(),
             'jenis_kelamin' => $this->faker->randomElement(['L', 'P']),
             'alamat' => $this->faker->address(),
             'no_telepon' => $this->faker->phoneNumber(),
-            'asal_sekolah' => $this->faker->company(),
-            'program_studi' => $this->faker->word(),
+            'instansi' => $this->faker->company(),
             'email' => $this->faker->unique()->safeEmail(),
+            'program_studi' => $this->faker->word(),
+            'kategori' => $this->faker->randomElement(['Mahasiswa', 'Umum', 'Pelajar']),
+            'nim' => $this->faker->bothify('??########'),
+            'kelas' => $this->faker->randomElement(['Reguler', 'Karyawan', 'Karyawan Malam', 'Karyawan Weekend']),
         ];
     }
 }

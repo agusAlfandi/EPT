@@ -64,24 +64,33 @@ class UserController extends Controller
 
     public function update(UpdateUserRequest $request, $uuid)
     {
-        // Log::info('Update method called with UUID: ' . $uuid);
-        // Log::info('Request data: ', $request->all());
-
         $credentials = $request->validated();
         // Log::info('Validated data: ', $credentials);
 
         $user = User::where('uuid', $uuid)->firstOrFail();
-        // Log::info('Found user: ', $user->toArray());
+
+        // Jika peserta (web guard), hanya boleh update data sendiri
+        if (auth('web')->check() && auth('web')->id() !== $user->id) {
+            return redirect()->back()->with('error', 'Anda tidak boleh mengubah data user lain.');
+        }
+
+        // Jangan update password jika kosong
+        if (empty($credentials['password'])) {
+            unset($credentials['password']);
+        } else {
+            $credentials['password'] = bcrypt($credentials['password']);
+        }
 
         try {
             $user->update($credentials);
-            // Log::info('Update successful');
         } catch (\Exception $e) {
-            // Log::error('Error updating User: ' . $e->getMessage());
-            return redirect()->route('user.index')->with('error', 'Failed to update User. Please try again.');
+            return redirect()->back()->with('error', 'Failed to update User. Please try again.');
         }
-        // $user->update($credentials);
 
+        // Redirect sesuai guard
+        if (auth('web')->check()) {
+            return redirect()->route('profile')->with('success', 'User updated successfully.');
+        }
         return redirect()->route('user.index')->with('success', 'User updated successfully.');
     }
 

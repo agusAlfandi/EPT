@@ -17,7 +17,7 @@ class JadwalPesertaController extends Controller
 
         if ($keyword) {
             $query->where(function($q) use ($keyword) {
-                $q->where('nama_kegiatan', 'like', '%' . $keyword . '%')
+                $q->where('judul_jadwal', 'like', '%' . $keyword . '%')
                   ->orWhere('tanggal', 'like', '%' . $keyword . '%')
                   ->orWhere('lokasi', 'like', '%' . $keyword . '%')
                   ->orWhere('keterangan', 'like', '%' . $keyword . '%');
