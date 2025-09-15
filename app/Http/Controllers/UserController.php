@@ -9,29 +9,53 @@ use Illuminate\Support\Facades\Log;
 use App\Http\Requests\SearchRequest;
 use App\Http\Requests\UserStoreRequest;
 use App\Http\Requests\UpdateUserRequest;
+use App\Http\Requests\UserRequest;
 
 class UserController extends Controller
 {
-    public function index(SearchRequest $request)
+    public function index(Request $request)
     {
-        $validated = $request->validated();
-        $keyword = $validated['nama'] ?? '';
-        // $jenisKelamin = $validated['jenis_kelamin'] ?? '';
-        $query = User::query();
-        // $query->where('id', auth()->id());
+        // $validated = $request->validated();
 
-        if ($keyword) {
-            $query->where(function($q) use ($keyword) {
-                $q->where('name', 'like', '%' . $keyword . '%')
-                  ->orWhere('username', 'like', '%' . $keyword . '%')
-                  ->orWhere('email', 'like', '%' . $keyword . '%');
-            });
+        // Terima parameter Webix (start/count) atau page/per_page
+        $perPage = (int) $request->input('count', $request->input('per_page', 25));
+        $start = $request->input('start', null);
+
+        if ($start !== null) {
+            $page = (int) floor($start / max(1, $perPage)) + 1;
+        } else {
+            $page = (int) $request->input('page', 1);
         }
-        // if ($jenisKelamin) {
-        //     $query->where('jenis_kelamin', $jenisKelamin);
-        // }
 
-        $users = $query->orderBy('updated_at', 'desc')->paginate(20);
+        $user = User::query();
+
+        if ($request->filled('name')) {
+            $user->where('name', 'like', '%' . $request->input('name') . '%');
+        }
+
+        if ($request->filled('username')) {
+            $user->where('username', 'like', '%' . $request->input('username') . '%');
+        }
+
+        if ($request->filled('email')) {
+            $user->where('email', 'like', '%' . $request->input('email') . '%');
+        }
+
+        if ($request->filled('created_at')) {
+            $user->whereDate('created_at', 'like', '%' . $request->input('created_at') . '%');
+        }
+
+        $users = $user->orderBy('updated_at', 'desc')->orderBy('id', 'desc')->paginate(20);
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'data' => $users->items(),
+                'current_page' => $users->currentPage(),
+                'total' => $users->total(),
+                'per_page' => $users->perPage(),
+                'last_page' => $users->lastPage()
+            ]);
+        }
         // Log::info($users);
         return view('user.user', compact('users'));
     }

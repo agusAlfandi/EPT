@@ -17,31 +17,9 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                        <div class="d-flex flex-row align-items-center gap-3">
-                            <h3 class="card-title mb-0" style="margin-right: 24px;">Manage Users</h3>
-                            {{-- search --}}
-                            <form method="GET" action="{{ route('user.index') }}" class="form-inline d-flex flex-row align-items-center" style="gap: 12px;">
-                                <input class="form-control" type="search" name="nama"
-                                    placeholder="Cari..."
-                                    aria-label="Search" value="{{ request('nama') }}"
-                                    style="border-radius: 5px; min-width: 300px; margin-right: 12px;" />
-                                {{-- <select class="form-select" name="jenis_kelamin" style="min-width:120px; margin-right:12px;">
-                                    <option value="">JK</option>
-                                    <option value="L" {{ request('jenis_kelamin') == 'L' ? 'selected' : '' }}>Laki-laki</option>
-                                    <option value="P" {{ request('jenis_kelamin') == 'P' ? 'selected' : '' }}>Perempuan</option>
-                                </select> --}}
-                                <button class="btn btn-primary" type="submit" style="border-radius: 5px; margin-right: 12px; padding: 6px 20px;">
-                                    <i class="fas fa-search"></i> Cari
-                                </button>
-                                @if (request('nama'))
-                                    <a href="{{ route('user.index') }}" class="btn btn-secondary" title="Reset Search"
-                                        style="border-radius: 5px; margin-left: 12px; padding: 6px 20px;">
-                                        <i class="fas fa-times"></i> Reset
-                                    </a>
-                                @endif
-                            </form>
-                            {{-- search --}}
-                        </div>
+                    <div class="d-flex flex-row align-items-center gap-3">
+                        <h3 class="card-title mb-0" style="margin-right: 24px;">Manage User</h3>
+                    </div>
                     <a href="#" id="btn-daftar" class="btn btn-primary btn-5 d-none d-sm-inline-block">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -49,10 +27,8 @@
                             <path d="M12 5l0 14" />
                             <path d="M5 12l14 0" />
                         </svg>
-                        Create Users
+                        Create User
                     </a>
-
-                    {{-- Tombol Edit di Webix datatable, bukan di Blade --}}
                 </div>
 
                 <div class="card-body" style="height: auto; overflow:auto;">
@@ -66,129 +42,183 @@
         window.Laravel = {
             csrfToken: '{{ csrf_token() }}'
         }
-        const users = @json($users);
-        const currentPage = {{ $users->currentPage() }};
-        const perPage = {{ $users->perPage() }};
-        const lastPage = {{ $users->lastPage() }};
 
         document.addEventListener("DOMContentLoaded", function() {
             webix.ui({
-                view: "datatable",
                 container: "webix_datatable",
-                selectable: true,
-                scrollX: true,
-                autoheight: true,
-                columns: [
-                    // ...existing columns...
-                    {
-                        id: "uuid",
-                        header: "",
-                        width: 0,
-                        hidden: true
-                    },
-                    {
-                        header: "No",
-                        width: 50,
-                        css: "center",
-                        template: function(obj, common, value, config, index) {
-                            return ((currentPage - 1) * perPage) + index + 1;
+                rows: [{
+                        view: "datatable",
+                        id: "userTable",
+                        selectable: true,
+                        scrollX: true,
+                        autoheight: true,
+                        pager: "userPager",
+                        fixedRowHeight:false,
+                        rowLineHeight: 26,
+                        resizeColumn: true,
+                        columns: [{
+                                id: "uuid",
+                                header: "",
+                                width: 0,
+                                hidden: true
+                            },
+                            {
+                                header: "No",
+                                width: 50,
+                                css: "center",
+                                template: function(obj, common, value, config, index) {
+                                    var page = $$("userPager").data.page || 1;
+                                    var size = $$("userPager").data.size || 25;
+                                    return ((page - 1) * size) + index + 1;
+                                },
+                            },
+                            {
+                                id: "name",
+                                header: ["Nama", {
+                                    content: "serverFilter"
+                                }],
+                                fillspace: true
+                            },
+                            {
+                                id: "username",
+                                header: ["Username", {
+                                    content: "serverFilter"
+                                }],
+                                fillspace: true
+                            },
+                            {
+                                id: "email",
+                                header: ["Email", {
+                                    content: "serverFilter"
+                                }],
+                                fillspace: true
+                            },
+                            {
+                                id: "created_at",
+                                header: ["Created At", { content: "serverFilter" }],
+                                fillspace: true,
+                                 template: function(obj) {
+                                if (!obj.created_at) return '';
+                                // Format: yyyy-mm-dd hh:mm:ss => dd/mm/yyyy hh:mm
+                                const d = new Date(obj.created_at.replace(' ', 'T'));
+                                if (isNaN(d.getTime())) return obj.created_at;
+                                const pad = n => n < 10 ? '0' + n : n;
+                                return pad(d.getDate()) + '/' + pad(d.getMonth()+1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+                            }
+                            },
+                            {
+                                id: "edit",
+                                header: "Edit",
+                                width: 80,
+                                template: function(obj) {
+                                    return `<button class='btn-edit btn btn-warning btn-sm' data-id='${obj.uuid}'>Edit</button>`;
+                                }
+                            },
+                            {
+                                id: "delete",
+                                header: "Delete",
+                                width: 100,
+                                template: function(obj) {
+                                    return `<form method="POST" action="/user/${obj.uuid}" onsubmit="return confirm('Are you sure you want to delete this entry?');">
+                                                    <input type="hidden" name="_token" value='${window.Laravel.csrfToken}'>
+                                                    <input type="hidden" name="_method" value="POST">
+                                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                                </form>`;
+                                }
+                            }
+                        ],
+                        url: function(params) {
+                            var page = params && params.start !== undefined ?
+                                Math.floor(params.start / 25) + 1 :
+                                1;
+
+                            let queryParams = new URLSearchParams();
+                            queryParams.append('page', page);
+
+                            // Get all filters
+                            const filterFields = [
+                                "name", "username", "email", "created_at"
+                            ];
+
+                            filterFields.forEach(function(key) {
+                                const filter = this.getFilter(key);
+                                if (filter && filter.value && filter.value.trim() !== '') {
+                                    queryParams.append(key, filter.value.trim());
+                                }
+                            }, this);
+
+                            return webix.ajax().headers({
+                                    'X-CSRF-TOKEN': window.Laravel.csrfToken,
+                                    'Accept': 'application/json',
+                                }).get(`/user?${queryParams.toString()}`)
+                                .then(function(data) {
+                                    var json = data.json();
+                                    window.lastTotalData = json.total;
+                                    // console.log("Fetched data:", json);
+                                    return {
+                                        data: json.data,
+                                        pos: (json.current_page - 1) * json.per_page,
+                                        total_count: json.total
+                                    };
+                                })
+                                .catch((err) => {
+                                    console.log(err);
+                                    alert("Failed to fetch data. Please try again.");
+                                    return {
+                                        data: [],
+                                        pos: 0,
+                                        total_count: 0
+                                    };
+                                });
+                        },
+                        on: {
+                        onAfterLoad:function(){
+                            // this.hideOverlay();
+                            this.adjustRowHeight();
+                            var jRole=this.data.order.length;
+                            $("#jRole").html(jRole);
+                        },
                         },
                     },
                     {
-                        id: "name",
-                        header: "Nama",
-                        width: 200
-                    },
-                    {
-                        id: "username",
-                        header: "Username",
-                        width: 180
-                    },
-                    {
-                        id: "email",
-                        header: "Email",
-                        adjust: true
-                    },
-                    {
-                        id: "created_at",
-                        header: "Created At",
-                        adjust: true,
-                        template: function(obj) {
-                            if (!obj.created_at) return '';
-                            // Format: yyyy-mm-dd hh:mm:ss => dd/mm/yyyy hh:mm
-                            const d = new Date(obj.created_at.replace(' ', 'T'));
-                            if (isNaN(d.getTime())) return obj.created_at;
-                            const pad = n => n < 10 ? '0' + n : n;
-                            return pad(d.getDate()) + '/' + pad(d.getMonth()+1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
-                        }
-                    },
-                    {
-                        id: "edit",
-                        header: "Edit",
-                        width: 80,
-                        template: function(obj) {
-                            return `<button class='btn-edit btn btn-warning btn-sm' data-id='${obj.uuid}'>Edit</button>`;
-                        }
-                    },
-                    {
-                        id: "delete",
-                        header: "Delete",
-                        width: 100,
-                        template: function(obj) {
-                            return `<form method="POST" action="/user/${obj.uuid}" onsubmit="return confirm('Are you sure you want to delete this entry?');">
-                                            <input type="hidden" name="_token" value='${window.Laravel.csrfToken}'>
-                                            <input type="hidden" name="_method" value="POST">
-                                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                                        </form>`;
+                        view: "pager",
+                        id: "userPager",
+                        size: 25,
+                        group: 3,
+                        template: function(obj, common) {
+                            var pagerHtml =
+                                common.first(obj, common) +
+                                " " +
+                                common.prev(obj, common) +
+                                " " +
+                                common.pages(obj, common) +
+                                " " +
+                                common.next(obj, common) +
+                                " " +
+                                common.last(obj, common);
+                            var total = window.lastTotalData || 0;
+                            return (
+                                '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:35px;padding:0 10px;">' +
+                                '<div class="pager-controls">' + pagerHtml + '</div>' +
+                                '<div class="pager-total" style="font-weight:700;color:#333;">Total: ' +
+                                total +
+                                '</div>' +
+                                '</div>'
+                            );
                         }
                     }
-                ],
-                data: users
+                ]
             });
 
-            // Pagination
-            const pagination = document.createElement('div');
-            pagination.className = 'webix-pagination mt-3 d-flex justify-content-end gap-2';
-            const totalInfo = document.createElement('div');
-            totalInfo.className = 'text-muted';
-            totalInfo.innerText = `Total data: {{ $users->total() }}`;
-            const bottomBar = document.createElement('div');
-            bottomBar.className = 'd-flex justify-content-between align-items-center';
-            bottomBar.appendChild(totalInfo);
-            bottomBar.appendChild(pagination);
-            const maxPages = 3;
-            let startPage = Math.max(1, currentPage - Math.floor(maxPages / 2));
-            let endPage = startPage + maxPages - 1;
-            if (endPage > lastPage) {
-                endPage = lastPage;
-                startPage = Math.max(1, endPage - maxPages + 1);
-            }
-            const leftArrow = document.createElement('button');
-            leftArrow.className = 'btn btn-sm btn-outline-primary';
-            leftArrow.innerHTML = '&laquo;';
-            leftArrow.disabled = currentPage === 1;
-            leftArrow.onclick = function() {
-                if (currentPage > 1) window.location.href = `?page=${currentPage - 1}`;
-            };
-            pagination.appendChild(leftArrow);
-            for (let i = startPage; i <= endPage; i++) {
-                const btn = document.createElement('button');
-                btn.className = 'btn btn-sm ' + (i === currentPage ? 'btn-primary' : 'btn-outline-primary');
-                btn.innerText = i;
-                btn.onclick = function() {
-                    window.location.href = `?page=${i}`;
-                };
-                pagination.appendChild(btn);
-            }
-            const rightArrow = document.createElement('button');
-            rightArrow.className = 'btn btn-sm btn-outline-primary';
-            rightArrow.innerHTML = '&raquo;';
-            rightArrow.disabled = currentPage === lastPage;
-            rightArrow.onclick = function() {
-                if (currentPage < lastPage) window.location.href = `?page=${currentPage + 1}`;
-            };
-            pagination.appendChild(rightArrow);
-            document.getElementById('webix_datatable').parentNode.appendChild(bottomBar);
+             // Responsive: adjust datatable on window resize
+            window.addEventListener('resize', function() {
+                if ($$('userTable')) {
+                    $$('userTable').adjust();
+                    // Auto-refresh data tanpa reload manual
+                    $$('userTable').clearAll();
+                    $$('userTable').load($$('userTable').config.url);
+                }
+            });
         });
 
         // Event handler tombol edit
@@ -204,38 +234,44 @@
             e.preventDefault();
 
             // Check if modal already exists
-            let modal = document.getElementById('modal-create-peserta');
+            let modal = document.getElementById('modal-create-user');
             if (!modal) {
                 // Create modal dynamically
                 const modalHTML = `
-                    <div class="modal fade" id="modal-create-peserta" tabindex="-1" aria-hidden="true">
+                    <div class="modal fade" id="modal-create-user" tabindex="-1" aria-hidden="true">
                         <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <h5 class="modal-title">New Daftar</h5>
+                                    <h5 class="modal-title">New User</h5>
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
                                 <form id="form-create-user" action="{{ route('user.store') }}" method="post" autocomplete="off" novalidate>
                                     @csrf
                                     <div class="modal-body">
                                         <div class="mb-3">
-                                            <label class="form-label">Nama</label>
-                                            <input type="text" class="form-control" name="name" placeholder="Your name" required />
+                                            <label class="form-label">Name</label>
+                                            <input type="text" class="form-control" name="name" placeholder="Your user name" required />
                                         </div>
-                                        <div class="mb-3">
-                                            <label class="form-label">Username</label>
-                                            <input type="text" class="form-control" name="username" placeholder="Your username" required />
-                                        </div>
-                                        <div class="mb-3">
-                                            <label class="form-label">Email <span class="text-muted">(Boleh kosong)</span></label>
-                                            <input type="text" class="form-control" name="email" placeholder="Your email" />
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Username</label>
+                                                    <input type="text" class="form-control" name="username" placeholder="Your username" required />
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Email (boleh kosong)</label>
+                                                    <input type="email" class="form-control" name="email"/>
+                                                </div>
+                                            </div>
                                         </div>
                                          <div class="mb-3">
                                             <label class="form-label">Password</label>
                                             <input type="text" class="form-control" name="password" placeholder="Your password" required />
                                         </div>
+                                    </div>
                                     <div class="modal-footer">
-                                        <a href="#" class="btn btn-link link-secondary btn-3" data-bs-dismiss="modal"> Cancel </a>
                                         <button type="submit" class="btn btn-primary btn-5 ms-auto">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -243,7 +279,7 @@
                                                 <path d="M12 5l0 14" />
                                                 <path d="M5 12l14 0" />
                                             </svg>
-                                            Create new user
+                                            Create new daftar
                                         </button>
                                     </div>
                                 </form>
@@ -254,23 +290,57 @@
 
                 // Add modal to body
                 document.body.insertAdjacentHTML('beforeend', modalHTML);
-                modal = document.getElementById('modal-create-peserta');
-            }
-            $(modal).modal('show');
+                modal = document.getElementById('modal-create-user');
 
-             // Add required validation for modal form
-            setTimeout(function() {
+                // Setup form validation immediately after creating modal
                 const form = document.getElementById('form-create-user');
-                if (form) {
+                if (form && !form._validationSetup) {
                     form.addEventListener('submit', function(e) {
                         if (!form.checkValidity()) {
                             e.preventDefault();
                             form.reportValidity();
                         }
                     });
+                    form._validationSetup = true; // Mark as setup to avoid duplicates
                 }
-            }, 500);
-        });
+            }
 
+            // Show modal using Bootstrap's native method
+            // const bootstrapModal = new bootstrap.Modal(modal);
+            // bootstrapModal.show();
+
+
+             // Show modal secara manual tanpa Bootstrap JS
+                        modal.classList.add('show');
+                        modal.style.display = 'block';
+                        modal.style.zIndex = '1050';
+                        modal.removeAttribute('aria-hidden');
+                        modal.setAttribute('aria-modal', 'true');
+                        // Tambah shadow pada modal
+                        const modalContent = modal.querySelector('.modal-content');
+                        if (modalContent) {
+                            modalContent.style.boxShadow = '0 0 32px 8px rgba(0,0,0,0.25), 0 2px 8px rgba(0,0,0,0.15)';
+                        }
+
+                        // Optional: close modal jika klik tombol close
+                        const closeBtn = modal.querySelector('.btn-close');
+                        if (closeBtn && !closeBtn._closeSetup) {
+                            closeBtn.addEventListener('click', function() {
+                                modal.classList.remove('show');
+                                modal.style.display = 'none';
+                                modal.setAttribute('aria-hidden', 'true');
+                                modal.removeAttribute('aria-modal');
+                                // Sembunyikan overlay
+                                if (overlay) {
+                                    overlay.style.opacity = '0';
+                                    setTimeout(function() {
+                                        overlay.style.display = 'none';
+                                    }, 200);
+                                }
+                            });
+                            closeBtn._closeSetup = true;
+                        }
+
+        });
     </script>
 @endsection

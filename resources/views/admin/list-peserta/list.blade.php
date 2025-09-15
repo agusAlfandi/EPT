@@ -49,16 +49,36 @@
             csrfToken: '{{ csrf_token() }}'
         }
         window.jadwalUuid = '{{ $jadwal->uuid }}';
+        // console.log("Loading users for jadwal:", window.jadwalUuid);
 
         // Load user list for select option
         function loadUserOptions() {
             const jadwalUuid = window.jadwalUuid; // Ambil uuid jadwal dari Blade
-            fetch(`/users/list?jadwal_uuid=${jadwalUuid}`)
-                .then(res => res.json())
+            // console.log("Fetching users for/ jadwal UUID:", jadwalUuid);
+
+            fetch(`/users/list?jadwal_uuid=${jadwalUuid}`, {
+                method: 'GET',
+                headers: {
+                    'X-CSRF-TOKEN': window.Laravel.csrfToken,
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                }
+            })
+                .then(res => {
+                    // console.log("Response status:", res.status);
+                    if (!res.ok) {
+                        throw new Error(`HTTP error! status: ${res.status}`);
+                    }
+                    return res.json();
+                })
                 .then(users => {
+                    // console.log("Received users:", users);
                     const select = document.getElementById('select-peserta');
                     select.innerHTML = `<option value="" selected disabled>Pilih Peserta</option>` +
                         users.map(u => `<option value="${u.uuid}">${u.name} (${u.username})</option>`).join('');
+                })
+                .catch(error => {
+                    console.error("Error fetching users:", error);
                 });
         }
 
@@ -111,30 +131,8 @@
                         scrollX: true,
                         autoheight: true,
                         pager: "listPager",
-                        onAfterRender: function() {
-                            // Simpan id kolom filter terakhir yang difokuskan user
-                            // if (!window.lastFocusedFilterColumnId) window.lastFocusedFilterColumnId = null;
-                            // var self = this;
-                            // var columns = self.config.columns;
-                            // columns.forEach(function(col) {
-                            //     if (col.header && col.header[1] && col.header[1].content === "serverFilter") {
-                            //         var input = self.getFilter(col.id);
-
-                            //         if (input && !input._focusListenerAdded) {
-                            //             input.addEventListener("focus", function() {
-                            //                 window.lastFocusedFilterColumnId = col.id;
-                            //             });
-                            //             input._focusListenerAdded = true;
-                            //         }
-                            //     }
-                            // });
-                            // // Setelah render, fokuskan ke input filter sesuai id kolom terakhir yang difokuskan user
-                            // if (window.lastFocusedFilterColumnId) {
-                            //     var input = self.getFilter(window.lastFocusedFilterColumnId);
-                            //     // console.log("Focusing input:", window.lastFocusedFilterColumnId, input);
-                            //     if (input) input.focus();
-                            // }
-                        },
+                        fixedRowHeight: false,
+                        rowLineHeight: 26,
                         columns: [{
                                 id: "uuid",
                                 header: "",
@@ -176,31 +174,31 @@
                                 header: ["Email", {
                                     content: "serverFilter"
                                 }],
-                                width: 180,
+                                width: 300,
                                 template: function(obj) {
                                     return obj.user ? obj.user.email : '';
                                 }
                             },
-                            {
-                                id: "edit",
-                                header: "Edit",
-                                width: 80,
-                                template: function(obj) {
-                                    return `<button class='btn-edit btn btn-warning btn-sm' data-id='${obj.uuid}'>Edit</button>`;
-                                }
-                            },
-                            {
-                                id: "detail",
-                                header: "Detail",
-                                width: 100,
-                                template: function(obj) {
-                                    return `<form method="GET" action="/list-peserta/${obj.uuid}">
-                                        <input type="hidden" name="_token" value='${window.Laravel.csrfToken}'>
-                                        <input type="hidden" name="_method" value="GET">
-                                        <button type="submit" class="btn btn-info btn-sm">Detail</button>
-                                        </form>`;
-                                }
-                            },
+                            // {
+                            //     id: "edit",
+                            //     header: "Edit",
+                            //     width: 80,
+                            //     template: function(obj) {
+                            //         return `<button class='btn-edit btn btn-warning btn-sm' data-id='${obj.uuid}'>Edit</button>`;
+                            //     }
+                            // },
+                            // {
+                            //     id: "detail",
+                            //     header: "Detail",
+                            //     width: 100,
+                            //     template: function(obj) {
+                            //         return `<form method="GET" action="/list-peserta/${obj.uuid}">
+                            //             <input type="hidden" name="_token" value='${window.Laravel.csrfToken}'>
+                            //             <input type="hidden" name="_method" value="GET">
+                            //             <button type="submit" class="btn btn-info btn-sm">Detail</button>
+                            //             </form>`;
+                            //     }
+                            // },
                             {
                                 id: "delete",
                                 header: "Delete",
@@ -243,7 +241,7 @@
                                 .then(function(data) {
                                     var json = data.json();
                                     window.lastTotalData = json.total;
-                                    console.log("Fetched data:", json);
+                                    // console.log("Fetched data:", json);
                                     return {
                                         data: json.data,
                                         pos: (json.current_page - 1) * json.per_page,
@@ -259,6 +257,13 @@
                                         total_count: 0
                                     };
                                 });
+                        },
+                        on: {
+                            onAfterLoad: function() {
+                            this.adjustRowHeight();
+                            var jRole = this.data.order.length;
+                            $("#jRole").html(jRole);
+                        },
                         }
                     },
                     {
@@ -290,6 +295,9 @@
                     }
                 ]
             });
+
+            // Load user options after Webix is ready
+            loadUserOptions();
         });
     </script>
 @endsection

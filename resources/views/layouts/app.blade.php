@@ -73,15 +73,15 @@
     </div>
 
     <!-- BEGIN PAGE LIBRARIES -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="/assets/libs/apexcharts/dist/apexcharts.min.js?1756745708" defer></script>
     <script src="/assets/libs/jsvectormap/dist/jsvectormap.min.js?1756745708" defer></script>
     <script src="/assets/libs/jsvectormap/dist/maps/world.js?1756745708" defer></script>
     <script src="/assets/libs/jsvectormap/dist/maps/world-merc.js?1756745708" defer></script>
     <!-- END PAGE LIBRARIES -->
     <!-- BEGIN GLOBAL MANDATORY SCRIPTS -->
-    <script src="/assets/js/tabler.min.js?1756745708" defer></script>
     <script src="/assets/libs/jquery-3.7.1.min.js"></script>
+    {{-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> --}}
+    <script src="/assets/js/tabler.min.js?1756745708" defer></script>
     <script src="/assets/libs/underscore.js"></script>
     {{-- <script src="/assets/libs/backbone.js"></script> --}}
     {{-- <script src="/assets/libs/webix.min.js"></script> --}}

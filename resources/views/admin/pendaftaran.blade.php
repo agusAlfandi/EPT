@@ -53,6 +53,9 @@
                         scrollX: true,
                         autoheight: true,
                         pager: "pendaftaranPager",
+                        fixedRowHeight:false,
+                        rowLineHeight: 26,
+                        resizeColumn: true,
                         columns: [{
                                 id: "uuid",
                                 header: "",
@@ -74,89 +77,89 @@
                                 header: ["Nama", {
                                     content: "serverFilter"
                                 }],
-                                width: 200
+                                fillspace: true
                             },
                             {
                                 id: "tempat_lahir",
                                 header: ["Tempat Lahir", {
                                     content: "serverFilter"
                                 }],
-                                width: 180
+                                fillspace: true
                             },
                             {
                                 id: "tanggal_lahir",
                                 header: ["Tanggal Lahir", {
                                     content: "serverFilter"
                                 }],
-                                adjust: true
+                                width: 100
                             },
                             {
                                 id: "jenis_kelamin",
                                 header: ["JK", {
                                     content: "serverFilter"
                                 }],
-                                adjust: true
+                                width: 50
                             },
                             {
                                 id: "alamat",
                                 header: ["Alamat", {
                                     content: "serverFilter"
                                 }],
-                                width: 250
+                                fillspace: true
                             },
                             {
                                 id: "no_telepon",
                                 header: ["No. Telepon", {
                                     content: "serverFilter"
                                 }],
-                                width: 150
+                                fillspace: true
                             },
-                            {
-                                id: "instansi",
-                                header: ["Instansi", {
-                                    content: "serverFilter"
-                                }],
-                                width: 180
-                            },
-                            {
-                                id: "kategori",
-                                header: ["Kategori", {
-                                    content: "serverFilter"
-                                }],
-                                width: 150
-                            },
-                            {
-                                id: "program_studi",
-                                header: ["Program Studi", {
-                                    content: "serverFilter"
-                                }],
-                                width: 180
-                            },
-                            {
-                                id: "nim",
-                                header: ["NIM", {
-                                    content: "serverFilter"
-                                }],
-                                width: 150
-                            },
-                            {
-                                id: "kelas",
-                                header: ["Kelas", {
-                                    content: "serverFilter"
-                                }],
-                                width: 150
-                            },
+                            // {
+                            //     id: "instansi",
+                            //     header: ["Instansi", {
+                            //         content: "serverFilter"
+                            //     }],
+                            //     fillspace: true
+                            // },
+                            // {
+                            //     id: "kategori",
+                            //     header: ["Kategori", {
+                            //         content: "serverFilter"
+                            //     }],
+                            //     fillspace: true
+                            // },
+                            // {
+                            //     id: "program_studi",
+                            //     header: ["Program Studi", {
+                            //         content: "serverFilter"
+                            //     }],
+                            //     fillspace: true
+                            // },
+                            // {
+                            //     id: "nim",
+                            //     header: ["NIM", {
+                            //         content: "serverFilter"
+                            //     }],
+                            //     fillspace: true
+                            // },
+                            // {
+                            //     id: "kelas",
+                            //     header: ["Kelas", {
+                            //         content: "serverFilter"
+                            //     }],
+                            //     fillspace: true
+                            // },
                             {
                                 id: "email",
                                 header: ["Email", {
                                     content: "serverFilter"
                                 }],
-                                width: 200
+                                fillspace: true
                             },
                             {
                                 id: "edit",
                                 header: "Edit",
-                                width: 80,
+                                width: 50,
                                 template: function(obj) {
                                     return `<button class='btn-edit btn btn-warning btn-sm' data-id='${obj.uuid}'>Edit</button>`;
                                 }
@@ -164,7 +167,7 @@
                             {
                                 id: "delete",
                                 header: "Delete",
-                                width: 100,
+                                width: 70,
                                 template: function(obj) {
                                     return `<form method="POST" action="/admin-pendaftaran/${obj.uuid}" onsubmit="return confirm('Are you sure you want to delete this entry?');">
                                                     <input type="hidden" name="_token" value='${window.Laravel.csrfToken}'>
@@ -219,7 +222,15 @@
                                         total_count: 0
                                     };
                                 });
-                        }
+                        },
+                        on: {
+                        onAfterLoad:function(){
+                            // this.hideOverlay();
+                            this.adjustRowHeight();
+                            var jRole=this.data.order.length;
+                            $("#jRole").html(jRole);
+                        },
+                        },
                     },
                     {
                         view: "pager",
@@ -249,6 +260,16 @@
                         }
                     }
                 ]
+            });
+
+            // Responsive: adjust datatable on window resize
+            window.addEventListener('resize', function() {
+                if ($$('pendaftaranTable')) {
+                    $$('pendaftaranTable').adjust();
+                    // Auto-refresh data tanpa reload manual
+                    $$('pendaftaranTable').clearAll();
+                    $$('pendaftaranTable').load($$('pendaftaranTable').config.url);
+                }
             });
         });
 
@@ -334,7 +355,6 @@
                                         </div>
                                     </div>
                                     <div class="modal-footer">
-                                        <a href="#" class="btn btn-link link-secondary btn-3" data-bs-dismiss="modal"> Cancel </a>
                                         <button type="submit" class="btn btn-primary btn-5 ms-auto">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -354,7 +374,7 @@
                 // Add modal to body
                 document.body.insertAdjacentHTML('beforeend', modalHTML);
                 modal = document.getElementById('modal-create-peserta');
-                
+
                 // Setup form validation immediately after creating modal
                 const form = document.getElementById('form-create-peserta');
                 if (form && !form._validationSetup) {
@@ -369,8 +389,8 @@
             }
 
             // Show modal using Bootstrap's native method
-            const bootstrapModal = new bootstrap.Modal(modal);
-            bootstrapModal.show();
+            // const bootstrapModal = new bootstrap.Modal(modal);
+            // bootstrapModal.show();
 
             // Setup kategori change handler (only if not already setup)
             var kategori = document.getElementById('kategori');
@@ -400,6 +420,38 @@
                 });
                 kategori._changeSetup = true; // Mark as setup
             }
+
+             // Show modal secara manual tanpa Bootstrap JS
+                        modal.classList.add('show');
+                        modal.style.display = 'block';
+                        modal.style.zIndex = '1050';
+                        modal.removeAttribute('aria-hidden');
+                        modal.setAttribute('aria-modal', 'true');
+                        // Tambah shadow pada modal
+                        const modalContent = modal.querySelector('.modal-content');
+                        if (modalContent) {
+                            modalContent.style.boxShadow = '0 0 32px 8px rgba(0,0,0,0.25), 0 2px 8px rgba(0,0,0,0.15)';
+                        }
+
+                        // Optional: close modal jika klik tombol close
+                        const closeBtn = modal.querySelector('.btn-close');
+                        if (closeBtn && !closeBtn._closeSetup) {
+                            closeBtn.addEventListener('click', function() {
+                                modal.classList.remove('show');
+                                modal.style.display = 'none';
+                                modal.setAttribute('aria-hidden', 'true');
+                                modal.removeAttribute('aria-modal');
+                                // Sembunyikan overlay
+                                if (overlay) {
+                                    overlay.style.opacity = '0';
+                                    setTimeout(function() {
+                                        overlay.style.display = 'none';
+                                    }, 200);
+                                }
+                            });
+                            closeBtn._closeSetup = true;
+                        }
+
         });
     </script>
 @endsection

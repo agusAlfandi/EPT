@@ -18,7 +18,7 @@
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <div class="d-flex flex-row align-items-center gap-3">
-                        <h3 class="card-title mb-0" style="margin-right: 24px;">List Peserta</h3>
+                        <h3 class="card-title mb-0" style="margin-right: 24px;">List Jadwal</h3>
                     </div>
                     <a href="#" id="btn-daftar" class="btn btn-primary btn-5 d-none d-sm-inline-block">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -27,7 +27,7 @@
                             <path d="M12 5l0 14" />
                             <path d="M5 12l14 0" />
                         </svg>
-                        Create Peserta
+                        Create Jadwal
                     </a>
                 </div>
 
@@ -53,30 +53,9 @@
                         scrollX: true,
                         autoheight: true,
                         pager: "jadwalPager",
-                        onAfterRender: function() {
-                            // Simpan id kolom filter terakhir yang difokuskan user
-                            // if (!window.lastFocusedFilterColumnId) window.lastFocusedFilterColumnId = null;
-                            // var self = this;
-                            // var columns = self.config.columns;
-                            // columns.forEach(function(col) {
-                            //     if (col.header && col.header[1] && col.header[1].content === "serverFilter") {
-                            //         var input = self.getFilter(col.id);
-
-                            //         if (input && !input._focusListenerAdded) {
-                            //             input.addEventListener("focus", function() {
-                            //                 window.lastFocusedFilterColumnId = col.id;
-                            //             });
-                            //             input._focusListenerAdded = true;
-                            //         }
-                            //     }
-                            // });
-                            // // Setelah render, fokuskan ke input filter sesuai id kolom terakhir yang difokuskan user
-                            // if (window.lastFocusedFilterColumnId) {
-                            //     var input = self.getFilter(window.lastFocusedFilterColumnId);
-                            //     // console.log("Focusing input:", window.lastFocusedFilterColumnId, input);
-                            //     if (input) input.focus();
-                            // }
-                        },
+                        fixedRowHeight:false,
+                        rowLineHeight: 26,
+                        resizeRow:true,
                         columns: [{
                                 id: "uuid",
                                 header: "",
@@ -98,40 +77,40 @@
                                 header: ["Judul Jadwal", {
                                     content: "serverFilter"
                                 }],
-                                width: 200
+                                fillspace: true
                             },
                             {
                                 id: "tgl_awal",
                                 header: ["Tanggal Awal", {
                                     content: "serverFilter"
                                 }],
-                                width: 180
+                                width: 100
                             },
                             {
                                 id: "tgl_akhir",
                                 header: ["Tanggal Akhir", {
                                     content: "serverFilter"
                                 }],
-                                width: 180
+                                width: 100
                             },
                             {
                                 id: "lokasi",
                                 header: ["Lokasi", {
                                     content: "serverFilter"
                                 }],
-                                width: 250
+                                fillspace: true
                             },
                             {
                                 id: "keterangan",
                                 header: ["Keterangan", {
                                     content: "serverFilter"
                                 }],
-                                width: 150
+                                fillspace: true
                             },
                             {
                                 id: "edit",
                                 header: "Edit",
-                                width: 80,
+                                width: 50,
                                 template: function(obj) {
                                     return `<button class='btn-edit btn btn-warning btn-sm' data-id='${obj.uuid}'>Edit</button>`;
                                 }
@@ -139,7 +118,7 @@
                             {
                                 id: "detail",
                                 header: "Detail",
-                                width: 100,
+                                width: 60,
                                 template: function(obj) {
                                     return `<form method="GET" action="/list-peserta/${obj.uuid}">
                                         <input type="hidden" name="_token" value='${window.Laravel.csrfToken}'>
@@ -151,7 +130,7 @@
                             {
                                 id: "delete",
                                 header: "Delete",
-                                width: 100,
+                                width: 70,
                                 template: function(obj) {
                                     return `<form method="POST" action="/jadwal/${obj.uuid}" onsubmit="return confirm('Are you sure you want to delete this entry?');">
                                                     <input type="hidden" name="_token" value='${window.Laravel.csrfToken}'>
@@ -204,6 +183,13 @@
                                         total_count: 0
                                     };
                                 });
+                        },
+                        on: {
+                            onAfterLoad: function() {
+                            this.adjustRowHeight();
+                            var jRole = this.data.order.length;
+                            $("#jRole").html(jRole);
+                        },
                         }
                     },
                     {
@@ -235,6 +221,16 @@
                     }
                 ]
             });
+
+             // Responsive: adjust datatable on window resize
+            window.addEventListener('resize', function() {
+                if ($$('jadwalTable')) {
+                    $$('jadwalTable').adjust();
+                    // Auto-refresh data tanpa reload manual
+                    $$('jadwalTable').clearAll();
+                    $$('jadwalTable').load($$('jadwalTable').config.url);
+                }
+            });
         });
 
         // Event handler tombol edit
@@ -258,7 +254,7 @@
                         <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <h5 class="modal-title">New Daftar</h5>
+                                    <h5 class="modal-title">New Jadwal</h5>
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
                                 <form id="form-create-jadwal" action="{{ route('admin.jadwal.store') }}" method="post" autocomplete="off" novalidate>
@@ -294,7 +290,6 @@
                                         </div>
                                         </div>
                                     <div class="modal-footer">
-                                        <a href="#" class="btn btn-link link-secondary btn-3" data-bs-dismiss="modal"> Cancel </a>
                                         <button type="submit" class="btn btn-primary btn-5 ms-auto">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -328,9 +323,36 @@
                 }
             }
 
-            // Show modal using Bootstrap's native method
-            const bootstrapModal = new bootstrap.Modal(modal);
-            bootstrapModal.show();
+                        // Show modal secara manual tanpa Bootstrap JS
+                        modal.classList.add('show');
+                        modal.style.display = 'block';
+                        modal.style.zIndex = '1050';
+                        modal.removeAttribute('aria-hidden');
+                        modal.setAttribute('aria-modal', 'true');
+                        // Tambah shadow pada modal
+                        const modalContent = modal.querySelector('.modal-content');
+                        if (modalContent) {
+                            modalContent.style.boxShadow = '0 0 32px 8px rgba(0,0,0,0.25), 0 2px 8px rgba(0,0,0,0.15)';
+                        }
+
+                        // Optional: close modal jika klik tombol close
+                        const closeBtn = modal.querySelector('.btn-close');
+                        if (closeBtn && !closeBtn._closeSetup) {
+                            closeBtn.addEventListener('click', function() {
+                                modal.classList.remove('show');
+                                modal.style.display = 'none';
+                                modal.setAttribute('aria-hidden', 'true');
+                                modal.removeAttribute('aria-modal');
+                                // Sembunyikan overlay
+                                if (overlay) {
+                                    overlay.style.opacity = '0';
+                                    setTimeout(function() {
+                                        overlay.style.display = 'none';
+                                    }, 200);
+                                }
+                            });
+                            closeBtn._closeSetup = true;
+                        }
         });
 
     </script>
