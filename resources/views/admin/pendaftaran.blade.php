@@ -32,7 +32,7 @@
                 </div>
 
                 <div class="card-body" style="height: auto; overflow:auto;">
-                    <div id="webix_datatable" style="height:auto;"></div>
+                    <div id="webix_datatable" style="height:auto; width:100%; overflow-x:auto;"></div>
                 </div>
             </div>
         </div>
@@ -44,6 +44,19 @@
         }
 
         document.addEventListener("DOMContentLoaded", function() {
+            // Inject CSS agar datatable bisa di-scroll horizontal di layar kecil
+            const style = document.createElement('style');
+            style.textContent = `
+                @media (max-width: 700px) {
+                    #webix_datatable {
+                        width: 100vw !important;
+                        min-width: 700px !important;
+                        overflow-x: auto !important;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
             webix.ui({
                 container: "webix_datatable",
                 rows: [{
@@ -98,7 +111,7 @@
                                 header: ["JK", {
                                     content: "serverFilter"
                                 }],
-                                width: 50
+                                adjust: true
                             },
                             {
                                 id: "alamat",
@@ -229,6 +242,29 @@
                             this.adjustRowHeight();
                             var jRole=this.data.order.length;
                             $("#jRole").html(jRole);
+
+                             // Simpan id kolom filter terakhir yang difokuskan user
+                                        if (!window.lastFocusedFilterColumnId) window.lastFocusedFilterColumnId = null;
+                                        var self = this;
+                                        var columns = self.config.columns;
+                                        columns.forEach(function(col) {
+                                            if (col.header && col.header[1] && col.header[1].content === "serverFilter") {
+                                                var input = self.getFilter(col.id);
+
+                                                if (input && !input._focusListenerAdded) {
+                                                    input.addEventListener("focus", function() {
+                                                        window.lastFocusedFilterColumnId = col.id;
+                                                    });
+                                                    input._focusListenerAdded = true;
+                                                }
+                                            }
+                                        });
+                                        // Setelah render, fokuskan ke input filter sesuai id kolom terakhir yang difokuskan user
+                                        if (window.lastFocusedFilterColumnId) {
+                                            var input = self.getFilter(window.lastFocusedFilterColumnId);
+                                            // console.log("Focusing input:", window.lastFocusedFilterColumnId, input);
+                                            if (input) input.focus();
+                                        }
                         },
                         },
                     },
@@ -264,6 +300,20 @@
 
             // Responsive: adjust datatable on window resize
             window.addEventListener('resize', function() {
+                // if ($$('pendaftaranTable')) {
+                //     // Atur ulang lebar container agar tetap bisa di-scroll horizontal
+                //     var container = document.getElementById('webix_datatable');
+                //     if (window.innerWidth <= 700) {
+                //         container.style.width = '100vw';
+                //         container.style.minWidth = '700px';
+                //         container.style.overflowX = 'auto';
+                //     } else {
+                //         container.style.width = '100%';
+                //         container.style.minWidth = '';
+                //         container.style.overflowX = '';
+                //     }
+                //     $$('pendaftaranTable').adjust();
+                // }
                 if ($$('pendaftaranTable')) {
                     $$('pendaftaranTable').adjust();
                     // Auto-refresh data tanpa reload manual

@@ -18,12 +18,13 @@
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <div class="d-flex flex-row align-items-center gap-3">
-                        <h3 class="card-title mb-0" style="margin-right: 24px;">List Peserta</h3>
-                       <div class="d-flex flex-row align-items-center gap-2 w-">
-                            <select id="select-peserta" class="form-select" style="min-width:300px; max-width:500px; width:100%;"></select>
-                            <button id="btn-tambah-peserta" class="btn btn-primary" style="width: 250px;">Tambah Peserta</button>
+                        <h3 class="card-title mb-0 peserta-title">List Peserta</h3>
+                        <div class="d-flex flex-row align-items-center gap-2 w-100" id="peserta-select-group">
+                            <select id="select-peserta" class="form-select peserta-select" style="min-width:220px; max-width:500px; width:100%;"></select>
+                            <button id="btn-tambah-peserta" class="btn btn-primary peserta-btn" style="min-width:120px; width:250px;">Tambah Peserta</button>
                         </div>
                     </div>
+                    <p class="text-muted"> Judul Jadwal: <span class="text-black">{{ $jadwal->judul_jadwal }}</span> </p>
                     {{-- <a href="#" id="btn-daftar" class="btn btn-primary btn-5 d-none d-sm-inline-block">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -38,16 +39,52 @@
                 </div>
 
                 <div class="card-body" style="height: auto; overflow:auto;">
-                    <div id="webix_datatable" style="height:auto;"></div>
+                    <div id="webix_datatable" style="height:auto; width:100%; overflow-x:auto;"></div>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
+        // CSS agar select option peserta dan tombol tambah peserta responsif di mobile
+        const stylePesertaSelect = document.createElement('style');
+        stylePesertaSelect.textContent = `
+            .peserta-title {
+                flex-shrink: 0;
+                margin-right: 24px;
+                width: auto;
+                max-width: 300px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            @media (max-width: 700px) {
+                    #peserta-select-group {
+                    flex-direction: column !important;
+                    align-items: stretch !important;
+                    gap: 12px !important;
+                }
+                #peserta-select-group .peserta-select {
+                    min-width: 0 !important;
+                    max-width: 100vw !important;
+                    width: 100% !important;
+                }
+                #peserta-select-group .peserta-btn {
+                    min-width: 0 !important;
+                    width: 100% !important;
+                }
+                    #webix_datatable {
+                        width: 100vw !important;
+                        min-width: 700px !important;
+                        overflow-x: auto !important;
+                    }
+            }
+        `;
+        document.head.appendChild(stylePesertaSelect);
         window.Laravel = {
             csrfToken: '{{ csrf_token() }}'
         }
+
         window.jadwalUuid = '{{ $jadwal->uuid }}';
         // console.log("Loading users for jadwal:", window.jadwalUuid);
 
@@ -154,7 +191,7 @@
                                 header: ["Nama", {
                                     content: "serverFilter"
                                 }],
-                                width: 200,
+                                adjust: true,
                                 template: function(obj) {
                                 return obj.user ? obj.user.name : '';
                                 },
@@ -164,7 +201,7 @@
                                 header: ["Username", {
                                     content: "serverFilter"
                                 }],
-                                width: 180,
+                                adjust: true,
                                 template: function(obj) {
                                     return obj.user ? obj.user.username : '';
                                 }
@@ -174,7 +211,7 @@
                                 header: ["Email", {
                                     content: "serverFilter"
                                 }],
-                                width: 300,
+                                adjust: true,
                                 template: function(obj) {
                                     return obj.user ? obj.user.email : '';
                                 }
@@ -202,7 +239,7 @@
                             {
                                 id: "delete",
                                 header: "Delete",
-                                width: 100,
+                                adjust: true,
                                 template: function(obj) {
                                     return `<form method="POST" action="/jadwal/${obj.uuid}" onsubmit="return confirm('Are you sure you want to delete this entry?');">
                                                     <input type="hidden" name="_token" value='${window.Laravel.csrfToken}'>
@@ -263,6 +300,29 @@
                             this.adjustRowHeight();
                             var jRole = this.data.order.length;
                             $("#jRole").html(jRole);
+
+                             // Simpan id kolom filter terakhir yang difokuskan user
+                                        if (!window.lastFocusedFilterColumnId) window.lastFocusedFilterColumnId = null;
+                                        var self = this;
+                                        var columns = self.config.columns;
+                                        columns.forEach(function(col) {
+                                            if (col.header && col.header[1] && col.header[1].content === "serverFilter") {
+                                                var input = self.getFilter(col.id);
+
+                                                if (input && !input._focusListenerAdded) {
+                                                    input.addEventListener("focus", function() {
+                                                        window.lastFocusedFilterColumnId = col.id;
+                                                    });
+                                                    input._focusListenerAdded = true;
+                                                }
+                                            }
+                                        });
+                                        // Setelah render, fokuskan ke input filter sesuai id kolom terakhir yang difokuskan user
+                                        if (window.lastFocusedFilterColumnId) {
+                                            var input = self.getFilter(window.lastFocusedFilterColumnId);
+                                            // console.log("Focusing input:", window.lastFocusedFilterColumnId, input);
+                                            if (input) input.focus();
+                                        }
                         },
                         }
                     },
@@ -298,6 +358,16 @@
 
             // Load user options after Webix is ready
             loadUserOptions();
+
+            // Responsive: adjust datatable on window resize
+            window.addEventListener('resize', function() {
+                if ($$('listTable')) {
+                    $$('listTable').adjust();
+                    // Auto-refresh data tanpa reload manual
+                    $$('listTable').clearAll();
+                    $$('listTable').load($$('listTable').config.url);
+                }
+            });
         });
     </script>
 @endsection

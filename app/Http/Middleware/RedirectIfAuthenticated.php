@@ -20,10 +20,10 @@ class RedirectIfAuthenticated
         if (Auth::guard('admin')->check()) {
             return redirect()->route('admin.pendaftaran');
         }
-        
+
         // Check if web user is authenticated
         if (Auth::guard('web')->check()) {
-            return redirect()->route('pendaftaran');
+            return redirect()->route('profile');
         }
 
         return $next($request);

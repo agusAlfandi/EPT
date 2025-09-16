@@ -31,8 +31,8 @@
                     </a>
                 </div>
 
-                <div class="card-body" style="height: auto; overflow:auto;">
-                    <div id="webix_datatable" style="height:auto;"></div>
+                <div class="card-body" style="height: auto;">
+                 <div id="webix_datatable" style="height:auto; width:100%;"></div>
                 </div>
             </div>
         </div>
@@ -44,88 +44,79 @@
         }
 
         document.addEventListener("DOMContentLoaded", function() {
+            // CSS responsif untuk datatable: shrink fit ke layar mobile tanpa scroll horizontal
+            const style = document.createElement('style');
+            style.textContent = `
+                @media (max-width: 700px) {
+                    #webix_datatable {
+                        width: 100% !important;
+                        min-width: unset !important;
+                        overflow-x: unset !important;
+                    }
+                    #webix_datatable .webix_hcell {
+                        font-size: 11px !important;
+                        font-weight: 600 !important;
+                        text-align: center !important;
+                        padding: 3px 1px !important;
+                        background: #f8f9fa !important;
+                        border-bottom: 1px solid #e0e0e0 !important;
+                    }
+                    #webix_datatable .webix_cell {
+                        font-size: 10px !important;
+                        padding: 3px 1px !important;
+                        text-align: center !important;
+                        word-break: break-word !important;
+                        border-bottom: 1px solid #f0f0f0 !important;
+                    }
+                    #webix_datatable .btn, #webix_datatable button, #webix_datatable .btn-sm {
+                        font-size: 9px !important;
+                        padding: 2px 4px !important;
+                        margin: 0 1px !important;
+                        min-width: 30px !important;
+                        border-radius: 3px !important;
+                    }
+                    #webix_datatable .btn-edit { background: #ffc107 !important; color: #000 !important; border: none !important; }
+                    #webix_datatable .btn-danger { background: #dc3545 !important; color: #fff !important; border: none !important; }
+                }
+            `;
+            document.head.appendChild(style);
+
             webix.ui({
                 container: "webix_datatable",
                 rows: [{
                         view: "datatable",
                         id: "userTable",
                         selectable: true,
-                        scrollX: true,
                         autoheight: true,
                         pager: "userPager",
-                        fixedRowHeight:false,
-                        rowLineHeight: 26,
+                        fixedRowHeight: false,
+                        rowLineHeight: 22,
                         resizeColumn: true,
-                        columns: [{
-                                id: "uuid",
-                                header: "",
-                                width: 0,
-                                hidden: true
-                            },
-                            {
-                                header: "No",
-                                width: 50,
-                                css: "center",
-                                template: function(obj, common, value, config, index) {
-                                    var page = $$("userPager").data.page || 1;
-                                    var size = $$("userPager").data.size || 25;
-                                    return ((page - 1) * size) + index + 1;
-                                },
-                            },
-                            {
-                                id: "name",
-                                header: ["Nama", {
-                                    content: "serverFilter"
-                                }],
-                                fillspace: true
-                            },
-                            {
-                                id: "username",
-                                header: ["Username", {
-                                    content: "serverFilter"
-                                }],
-                                fillspace: true
-                            },
-                            {
-                                id: "email",
-                                header: ["Email", {
-                                    content: "serverFilter"
-                                }],
-                                fillspace: true
-                            },
-                            {
-                                id: "created_at",
-                                header: ["Created At", { content: "serverFilter" }],
-                                fillspace: true,
-                                 template: function(obj) {
-                                if (!obj.created_at) return '';
-                                // Format: yyyy-mm-dd hh:mm:ss => dd/mm/yyyy hh:mm
-                                const d = new Date(obj.created_at.replace(' ', 'T'));
-                                if (isNaN(d.getTime())) return obj.created_at;
-                                const pad = n => n < 10 ? '0' + n : n;
-                                return pad(d.getDate()) + '/' + pad(d.getMonth()+1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
-                            }
-                            },
-                            {
-                                id: "edit",
-                                header: "Edit",
-                                width: 80,
+                        columns: [
+                            { id: "uuid", header: "", width: 0, hidden: true },
+                            { header: "No", width: 45, css: "center", template: function(obj, common, value, config, index) {
+                                var page = $$("userPager").data.page || 1;
+                                var size = $$("userPager").data.size || 25;
+                                return ((page - 1) * size) + index + 1;
+                            }},
+                            { id: "name", header: ["Nama", { content: "serverFilter" }], fillspace: true, minWidth: 60, adjust: true, css: "center" },
+                            { id: "username", header: ["Username", { content: "serverFilter" }], fillspace: true, minWidth: 60, adjust: true, css: "center" },
+                            { id: "email", header: ["Email", { content: "serverFilter" }], fillspace: true, minWidth: 60, adjust: true, css: "center" },
+                            { id: "created_at", header: ["Created At", { content: "serverFilter" }], fillspace: true, minWidth: 70, adjust: true, css: "center",
                                 template: function(obj) {
-                                    return `<button class='btn-edit btn btn-warning btn-sm' data-id='${obj.uuid}'>Edit</button>`;
+                                    if (!obj.created_at) return '';
+                                    const d = new Date(obj.created_at.replace(' ', 'T'));
+                                    if (isNaN(d.getTime())) return obj.created_at;
+                                    const pad = n => n < 10 ? '0' + n : n;
+                                    return pad(d.getDate()) + '/' + pad(d.getMonth()+1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
                                 }
                             },
-                            {
-                                id: "delete",
-                                header: "Delete",
-                                width: 100,
-                                template: function(obj) {
-                                    return `<form method="POST" action="/user/${obj.uuid}" onsubmit="return confirm('Are you sure you want to delete this entry?');">
-                                                    <input type="hidden" name="_token" value='${window.Laravel.csrfToken}'>
-                                                    <input type="hidden" name="_method" value="POST">
-                                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                                                </form>`;
-                                }
-                            }
+                            { id: "edit", header: "Edit", fillspace: true, minWidth: 35, maxWidth: 50, adjust: true, css: "center", template: function(obj) {
+                                return `<button class='btn-edit btn btn-warning btn-sm' data-id='${obj.uuid}'>Edit</button>`;
+                            }},
+                            { id: "delete", header: "Delete", fillspace: true, minWidth: 35, maxWidth: 70, adjust: true, css: "center", template: function(obj) {
+                                return `<form method="POST" action="/user/${obj.uuid}" onsubmit="return confirm('Are you sure you want to delete this entry?');"><input type="hidden" name="_token" value='${window.Laravel.csrfToken}'><input type="hidden" name="_method" value="POST"><button type="submit" class="btn btn-danger btn-sm">Delete</button></form>`;
+                            }}
                         ],
                         url: function(params) {
                             var page = params && params.start !== undefined ?
@@ -177,6 +168,29 @@
                             this.adjustRowHeight();
                             var jRole=this.data.order.length;
                             $("#jRole").html(jRole);
+
+                             // Simpan id kolom filter terakhir yang difokuskan user
+                                        if (!window.lastFocusedFilterColumnId) window.lastFocusedFilterColumnId = null;
+                                        var self = this;
+                                        var columns = self.config.columns;
+                                        columns.forEach(function(col) {
+                                            if (col.header && col.header[1] && col.header[1].content === "serverFilter") {
+                                                var input = self.getFilter(col.id);
+
+                                                if (input && !input._focusListenerAdded) {
+                                                    input.addEventListener("focus", function() {
+                                                        window.lastFocusedFilterColumnId = col.id;
+                                                    });
+                                                    input._focusListenerAdded = true;
+                                                }
+                                            }
+                                        });
+                                        // Setelah render, fokuskan ke input filter sesuai id kolom terakhir yang difokuskan user
+                                        if (window.lastFocusedFilterColumnId) {
+                                            var input = self.getFilter(window.lastFocusedFilterColumnId);
+                                            // console.log("Focusing input:", window.lastFocusedFilterColumnId, input);
+                                            if (input) input.focus();
+                                        }
                         },
                         },
                     },

@@ -107,6 +107,7 @@ class UserController extends Controller
 
         try {
             $user->update($credentials);
+            $user->syncRoles(['peserta']); // Pastikan selalu peserta
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'Failed to update User. Please try again.');
         }

@@ -32,7 +32,7 @@
                 </div>
 
                 <div class="card-body" style="height: auto; overflow:auto;">
-                    <div id="webix_datatable" style="height:auto;"></div>
+                    <div id="webix_datatable" style="height:auto; width:100%; overflow-x:auto;"></div>
                 </div>
             </div>
         </div>
@@ -44,6 +44,18 @@
         }
 
         document.addEventListener("DOMContentLoaded", function() {
+        // CSS agar datatable bisa di-scroll horizontal di layar kecil
+        const style = document.createElement('style');
+        style.textContent = `
+            @media (max-width: 700px) {
+                #webix_datatable {
+                    width: 100vw !important;
+                    min-width: 700px !important;
+                    overflow-x: auto !important;
+                }
+            }
+        `;
+        document.head.appendChild(style);
             webix.ui({
                 container: "webix_datatable",
                 rows: [{
@@ -84,14 +96,14 @@
                                 header: ["Tanggal Awal", {
                                     content: "serverFilter"
                                 }],
-                                width: 100
+                                adjust: true
                             },
                             {
                                 id: "tgl_akhir",
                                 header: ["Tanggal Akhir", {
                                     content: "serverFilter"
                                 }],
-                                width: 100
+                                asjust: true
                             },
                             {
                                 id: "lokasi",
@@ -130,7 +142,7 @@
                             {
                                 id: "delete",
                                 header: "Delete",
-                                width: 70,
+                                width: 100,
                                 template: function(obj) {
                                     return `<form method="POST" action="/jadwal/${obj.uuid}" onsubmit="return confirm('Are you sure you want to delete this entry?');">
                                                     <input type="hidden" name="_token" value='${window.Laravel.csrfToken}'>
@@ -189,6 +201,29 @@
                             this.adjustRowHeight();
                             var jRole = this.data.order.length;
                             $("#jRole").html(jRole);
+
+                             // Simpan id kolom filter terakhir yang difokuskan user
+                                        if (!window.lastFocusedFilterColumnId) window.lastFocusedFilterColumnId = null;
+                                        var self = this;
+                                        var columns = self.config.columns;
+                                        columns.forEach(function(col) {
+                                            if (col.header && col.header[1] && col.header[1].content === "serverFilter") {
+                                                var input = self.getFilter(col.id);
+
+                                                if (input && !input._focusListenerAdded) {
+                                                    input.addEventListener("focus", function() {
+                                                        window.lastFocusedFilterColumnId = col.id;
+                                                    });
+                                                    input._focusListenerAdded = true;
+                                                }
+                                            }
+                                        });
+                                        // Setelah render, fokuskan ke input filter sesuai id kolom terakhir yang difokuskan user
+                                        if (window.lastFocusedFilterColumnId) {
+                                            var input = self.getFilter(window.lastFocusedFilterColumnId);
+                                            // console.log("Focusing input:", window.lastFocusedFilterColumnId, input);
+                                            if (input) input.focus();
+                                        }
                         },
                         }
                     },

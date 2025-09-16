@@ -50,29 +50,29 @@ class AdminController extends Controller
             $pendaftaran->where('no_telepon', 'like', '%' . $request->input('no_telepon') . '%');
         }
 
-        if ($request->filled('instansi')) {
-            $pendaftaran->where('instansi', 'like', '%' . $request->input('instansi') . '%');
-        }
+        // if ($request->filled('instansi')) {
+        //     $pendaftaran->where('instansi', 'like', '%' . $request->input('instansi') . '%');
+        // }
 
         if ($request->filled('email')) {
             $pendaftaran->where('email', 'like', '%' . $request->input('email') . '%');
         }
 
-        if ($request->filled('kategori')) {
-            $pendaftaran->where('kategori', 'like', '%' . $request->input('kategori') . '%');
-        }
+        // if ($request->filled('kategori')) {
+        //     $pendaftaran->where('kategori', 'like', '%' . $request->input('kategori') . '%');
+        // }
 
-        if ($request->filled('program_studi')) {
-            $pendaftaran->where('program_studi', 'like', '%' . $request->input('program_studi') . '%');
-        }
+        // if ($request->filled('program_studi')) {
+        //     $pendaftaran->where('program_studi', 'like', '%' . $request->input('program_studi') . '%');
+        // }
 
-        if ($request->filled('nim')) {
-            $pendaftaran->where('nim', 'like', '%' . $request->input('nim') . '%');
-        }
+        // if ($request->filled('nim')) {
+        //     $pendaftaran->where('nim', 'like', '%' . $request->input('nim') . '%');
+        // }
 
-        if ($request->filled('kelas')) {
-            $pendaftaran->where('kelas', 'like', '%' . $request->input('kelas') . '%');
-        }
+        // if ($request->filled('kelas')) {
+        //     $pendaftaran->where('kelas', 'like', '%' . $request->input('kelas') . '%');
+        // }
 
         $pendaftarans = $pendaftaran->orderBy('updated_at', 'desc')->orderBy('id', 'desc')
                         ->paginate($perPage, ['*'], 'page', $page);

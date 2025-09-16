@@ -32,7 +32,7 @@
                 </div>
 
                 <div class="card-body" style="height: auto; overflow:auto;">
-                    <div id="webix_datatable" style="height:auto;"></div>
+                                        <div id="webix_datatable" style="height:auto; width:100%; overflow-x:auto;"></div>
                 </div>
             </div>
         </div>
@@ -44,6 +44,19 @@
         }
 
         document.addEventListener("DOMContentLoaded", function() {
+            // Inject CSS agar datatable bisa di-scroll horizontal di layar kecil
+            const style = document.createElement('style');
+            style.textContent = `
+                @media (max-width: 700px) {
+                    #webix_datatable {
+                        width: 100vw !important;
+                        min-width: 700px !important;
+                        overflow-x: auto !important;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
             webix.ui({
                 container: "webix_datatable",
                 rows: [{
@@ -143,6 +156,16 @@
                     // Auto-refresh data tanpa reload manual
                     $$('jadwalTable').clearAll();
                     $$('jadwalTable').load($$('jadwalTable').config.url);
+                }
+            });
+
+             // Responsive: adjust datatable on window resize
+            window.addEventListener('resize', function() {
+                if ($$('userTable')) {
+                    $$('userTable').adjust();
+                    // Auto-refresh data tanpa reload manual
+                    $$('userTable').clearAll();
+                    $$('userTable').load($$('userTable').config.url);
                 }
             });
         });

@@ -45,7 +45,7 @@ Route::middleware('auth:web')->group(function () {
     // Route::get('/pendaftaran/create', [PendaftaranController::class, 'create'])->name('pendaftaran.create');
     // Route::post('/pendaftaran', [PesertaController::class, 'store'])->name('pendaftaran.store');
     // Route::get('/pendaftaran/{uuid}/edit', [PesertaController::class, 'edit'])->name('pendaftaran.edit');
-    // Route::put('/pendaftaran/{uuid}', [PesertaController::class, 'update'])->name('pendaftaran.update');
+    Route::put('/pendaftaran/{uuid}', [PesertaController::class, 'update'])->name('pendaftaran.update');
     // Route::post('/pendaftaran/{uuid}', [PesertaController::class, 'destroy'])->name('pendaftaran.destroy');
 
     Route::put('/user/{uuid}/peserta', [UserController::class, 'update'])->name('user.update.peserta');
@@ -72,7 +72,7 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::post('/jadwal', [JadwalController::class, 'store'])->name('admin.jadwal.store');
     Route::get('/jadwal/{id}/edit', [JadwalController::class, 'edit'])->name('admin.jadwal.edit');
     Route::put('/jadwal/{id}', [JadwalController::class, 'update'])->name('admin.jadwal.update');
-    Route::post('/jadwal/{id}', [JadwalController::class, 'destroy'])->name('admin.jadwal.destroy');
+    Route::delete('/jadwal/{id}', [JadwalController::class, 'destroy'])->name('admin.jadwal.destroy');
 });
 
 // Routes user

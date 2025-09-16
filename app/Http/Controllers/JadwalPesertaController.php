@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Jadwal;
+use App\Models\ListPeserta;
 use Illuminate\Http\Request;
 use App\Http\Requests\SearchRequest;
+use Illuminate\Support\Facades\Auth;
 
 class JadwalPesertaController extends Controller
 {
@@ -21,6 +23,9 @@ class JadwalPesertaController extends Controller
             $page = (int) $request->input('page', 1);
         }
 
+        $user = Auth::user();
+        $list = ListPeserta::where('peserta_id', $user->id)->pluck('jadwal_id')->toArray();
+        // dd($list);
 
         $query = Jadwal::query();
 
@@ -44,7 +49,7 @@ class JadwalPesertaController extends Controller
             $query->where('keterangan', 'like', '%' . $request->input('keterangan') . '%');
         }
 
-        $jadwals = $query->orderBy('updated_at', 'desc')->orderBy('id', 'desc')->paginate(20);
+    $jadwals = $query->whereIn('id', $list)->orderBy('updated_at', 'desc')->orderBy('id', 'desc')->paginate(20);
 
          // Return JSON for AJAX requests
         if ($request->ajax() || $request->wantsJson()) {

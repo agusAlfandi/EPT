@@ -18,9 +18,9 @@ class ListPeserta extends Model
         'peserta_id',
     ];
 
-    public function jadwals()
+    public function jadwal()
     {
-        return $this->belongsToMany(Jadwal::class, 'jadwal_listpeserta', 'list_peserta_id', 'jadwal_id');
+        return $this->belongsTo(Jadwal::class, 'jadwal_id', 'id');
     }
     public function user()
     {
