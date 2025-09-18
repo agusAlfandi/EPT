@@ -47,13 +47,42 @@
         // CSS agar datatable bisa di-scroll horizontal di layar kecil
         const style = document.createElement('style');
         style.textContent = `
-            @media (max-width: 700px) {
-                #webix_datatable {
-                    width: 100vw !important;
-                    min-width: 700px !important;
-                    overflow-x: auto !important;
+             @media (max-width: 700px) {
+                    #webix_datatable {
+                        width: 100% !important;
+                        min-width: unset !important;
+                        overflow-x: unset !important;
+                    }
+                    #webix_datatable .webix_hcell {
+                        font-size: 11px !important;
+                        font-weight: 600 !important;
+                        text-align: center !important;
+                        padding: 3px 1px !important;
+                        background: #f8f9fa !important;
+                        border-bottom: 1px solid #e0e0e0 !important;
+                    }
+                    #webix_datatable .webix_cell {
+                        font-size: 10px !important;
+                        padding: 3px 1px !important;
+                        text-align: center !important;
+                        word-break: break-word !important;
+                        border-bottom: 1px solid #f0f0f0 !important;
+                    }
+                    #webix_datatable .btn, #webix_datatable button, #webix_datatable .btn-sm {
+                        font-size: 9px !important;
+                        padding: 2px 4px !important;
+                        margin: 0 1px !important;
+                        min-width: 30px !important;
+                        border-radius: 3px !important;
+                    }
+                    #webix_datatable .form-select.select-status {
+                        font-size: 10px !important;
+                        padding: 1px 2px !important;
+                        min-width: 40px !important;
+                    }
+                    #webix_datatable .btn-edit { background: #ffc107 !important; color: #000 !important; border: none !important; }
+                    #webix_datatable .btn-danger { background: #dc3545 !important; color: #fff !important; border: none !important; }
                 }
-            }
         `;
         document.head.appendChild(style);
             webix.ui({
@@ -89,35 +118,50 @@
                                 header: ["Judul Jadwal", {
                                     content: "serverFilter"
                                 }],
-                                fillspace: true
+                                fillspace: true,
+                                minWidth: 60,
+                                adjust: true,
+                                css: "center"
                             },
                             {
                                 id: "tgl_awal",
                                 header: ["Tanggal Awal", {
                                     content: "serverFilter"
                                 }],
-                                adjust: true
+                                // fillspace: true,
+                                minWidth: 60,
+                                adjust: true,
+                                css: "center"
                             },
                             {
                                 id: "tgl_akhir",
                                 header: ["Tanggal Akhir", {
                                     content: "serverFilter"
                                 }],
-                                asjust: true
+                                // fillspace: true,
+                                minWidth: 60,
+                                adjust: true,
+                                css: "center"
                             },
                             {
                                 id: "lokasi",
                                 header: ["Lokasi", {
                                     content: "serverFilter"
                                 }],
-                                fillspace: true
+                                fillspace: true,
+                                minWidth: 60,
+                                adjust: true,
+                                css: "center"
                             },
                             {
                                 id: "keterangan",
                                 header: ["Keterangan", {
                                     content: "serverFilter"
                                 }],
-                                fillspace: true
+                                fillspace: true,
+                                minWidth: 60,
+                                adjust: true,
+                                css: "center"
                             },
                             {
                                 id: "edit",

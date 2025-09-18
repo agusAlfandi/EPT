@@ -31,8 +31,8 @@
                     </a>
                 </div>
 
-                <div class="card-body" style="height: auto;">
-                 <div id="webix_datatable" style="height:auto; width:100%;"></div>
+                <div class="card-body" style="height: auto; overflow:auto;">
+                    <div id="webix_datatable" style="height:auto; width:100%; overflow-x:auto;"></div>
                 </div>
             </div>
         </div>
@@ -116,7 +116,10 @@
                             }},
                             { id: "delete", header: "Delete", fillspace: true, minWidth: 35, maxWidth: 70, adjust: true, css: "center", template: function(obj) {
                                 return `<form method="POST" action="/user/${obj.uuid}" onsubmit="return confirm('Are you sure you want to delete this entry?');"><input type="hidden" name="_token" value='${window.Laravel.csrfToken}'><input type="hidden" name="_method" value="POST"><button type="submit" class="btn btn-danger btn-sm">Delete</button></form>`;
-                            }}
+                            }},
+                            { id: "is_active", header: "Status", fillspace: true, minWidth: 50, maxWidth: 130, adjust: true, css: "center", template: function(obj) {
+                                return obj.is_active ? '<span class="badge bg-success text-white">Aktif</span>' : '<span class="badge bg-secondary text-white">Tidak Aktif</span>';
+                            }},
                         ],
                         url: function(params) {
                             var page = params && params.start !== undefined ?

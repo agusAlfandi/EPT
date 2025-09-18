@@ -26,4 +26,9 @@ class Pendaftaran extends Model
         'nim',
         'kelas',
     ];
+    // Relasi ke user
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 }

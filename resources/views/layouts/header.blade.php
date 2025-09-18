@@ -46,7 +46,12 @@
                     @if(auth('admin')->check())
                       {{ auth('admin')->user()->nama }}
                     @elseif(auth('web')->check())
+                    <div class="d-flex flex-column justify-content-center align-items-center text-center gap-2" style="padding-top: 15px;">
                       {{ auth('web')->user()->name }}
+                      <p style="margin-left: 10px; margin-top: 0;" class="d-flex align-items-center text-center">
+                       Status: {!! auth('web')->user()->is_active ? '<span class="badge bg-success text-white ms-2">Aktif</span>' : '<span class="badge bg-secondary text-white ms-2">Tidak Aktif</span>' !!}
+                      </p>
+                    </div>
                     @endif
                   </div>
                   {{-- <div class="mt-1 small text-secondary">UI Designer</div> --}}

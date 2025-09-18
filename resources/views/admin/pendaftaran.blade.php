@@ -44,15 +44,44 @@
         }
 
         document.addEventListener("DOMContentLoaded", function() {
-            // Inject CSS agar datatable bisa di-scroll horizontal di layar kecil
+            // CSS responsif untuk datatable: shrink fit ke layar mobile tanpa scroll horizontal
             const style = document.createElement('style');
             style.textContent = `
                 @media (max-width: 700px) {
                     #webix_datatable {
-                        width: 100vw !important;
-                        min-width: 700px !important;
-                        overflow-x: auto !important;
+                        width: 100% !important;
+                        min-width: unset !important;
+                        overflow-x: unset !important;
                     }
+                    #webix_datatable .webix_hcell {
+                        font-size: 11px !important;
+                        font-weight: 600 !important;
+                        text-align: center !important;
+                        padding: 3px 1px !important;
+                        background: #f8f9fa !important;
+                        border-bottom: 1px solid #e0e0e0 !important;
+                    }
+                    #webix_datatable .webix_cell {
+                        font-size: 10px !important;
+                        padding: 3px 1px !important;
+                        text-align: center !important;
+                        word-break: break-word !important;
+                        border-bottom: 1px solid #f0f0f0 !important;
+                    }
+                    #webix_datatable .btn, #webix_datatable button, #webix_datatable .btn-sm {
+                        font-size: 9px !important;
+                        padding: 2px 4px !important;
+                        margin: 0 1px !important;
+                        min-width: 30px !important;
+                        border-radius: 3px !important;
+                    }
+                    #webix_datatable .form-select.select-status {
+                        font-size: 10px !important;
+                        padding: 1px 2px !important;
+                        min-width: 40px !important;
+                    }
+                    #webix_datatable .btn-edit { background: #ffc107 !important; color: #000 !important; border: none !important; }
+                    #webix_datatable .btn-danger { background: #dc3545 !important; color: #fff !important; border: none !important; }
                 }
             `;
             document.head.appendChild(style);
@@ -63,10 +92,10 @@
                         view: "datatable",
                         id: "pendaftaranTable",
                         selectable: true,
-                        scrollX: true,
                         autoheight: true,
+                        scrollX: true,
                         pager: "pendaftaranPager",
-                        fixedRowHeight:false,
+                        fixedRowHeight: false,
                         rowLineHeight: 26,
                         resizeColumn: true,
                         columns: [{
@@ -77,7 +106,7 @@
                             },
                             {
                                 header: "No",
-                                width: 50,
+                                width: 45,
                                 css: "center",
                                 template: function(obj, common, value, config, index) {
                                     var page = $$("pendaftaranPager").data.page || 1;
@@ -90,42 +119,60 @@
                                 header: ["Nama", {
                                     content: "serverFilter"
                                 }],
-                                fillspace: true
+                                fillspace: true,
+                                minWidth: 60,
+                                adjust: true,
+                                css: "center"
                             },
                             {
                                 id: "tempat_lahir",
                                 header: ["Tempat Lahir", {
                                     content: "serverFilter"
                                 }],
-                                fillspace: true
+                                fillspace: true,
+                                minWidth: 60,
+                                adjust: true,
+                                css: "center"
                             },
                             {
                                 id: "tanggal_lahir",
                                 header: ["Tanggal Lahir", {
                                     content: "serverFilter"
                                 }],
-                                width: 100
+                                fillspace: true,
+                                minWidth: 70,
+                                adjust: true,
+                                css: "center"
                             },
                             {
                                 id: "jenis_kelamin",
                                 header: ["JK", {
                                     content: "serverFilter"
                                 }],
-                                adjust: true
+                                // fillspace: true,
+                                minWidth: 35,
+                                adjust: true,
+                                css: "center"
                             },
                             {
                                 id: "alamat",
                                 header: ["Alamat", {
                                     content: "serverFilter"
                                 }],
-                                fillspace: true
+                                fillspace: true,
+                                minWidth: 60,
+                                adjust: true,
+                                css: "center"
                             },
                             {
                                 id: "no_telepon",
                                 header: ["No. Telepon", {
                                     content: "serverFilter"
                                 }],
-                                fillspace: true
+                                fillspace: true,
+                                minWidth: 60,
+                                adjust: true,
+                                css: "center"
                             },
                             // {
                             //     id: "instansi",
@@ -167,12 +214,19 @@
                                 header: ["Email", {
                                     content: "serverFilter"
                                 }],
-                                fillspace: true
+                                fillspace: true,
+                                minWidth: 60,
+                                adjust: true,
+                                css: "center"
                             },
                             {
                                 id: "edit",
                                 header: "Edit",
-                                width: 50,
+                                fillspace: true,
+                                minWidth: 35,
+                                maxWidth: 50,
+                                adjust: true,
+                                css: "center",
                                 template: function(obj) {
                                     return `<button class='btn-edit btn btn-warning btn-sm' data-id='${obj.uuid}'>Edit</button>`;
                                 }
@@ -180,13 +234,36 @@
                             {
                                 id: "delete",
                                 header: "Delete",
-                                width: 70,
+                                fillspace: true,
+                                minWidth: 35,
+                                maxWidth: 70,
+                                adjust: true,
+                                css: "center",
                                 template: function(obj) {
                                     return `<form method="POST" action="/admin-pendaftaran/${obj.uuid}" onsubmit="return confirm('Are you sure you want to delete this entry?');">
                                                     <input type="hidden" name="_token" value='${window.Laravel.csrfToken}'>
                                                     <input type="hidden" name="_method" value="POST">
                                                     <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                                                 </form>`;
+                                }
+                            },
+                            {
+                                id: "status",
+                                header: "Status",
+                                fillspace: true,
+                                minWidth: 50,
+                                maxWidth: 130,
+                                adjust: true,
+                                css: "center",
+                                template: function(obj) {
+                                return `<select class="form-select form-select-sm select-status ${obj.user && obj.user.is_active ? 'bg-success text-white' : 'bg-secondary text-white'}"
+                                    data-uuid="${obj.user ? obj.user.uuid : ''}"
+                                    data-jadwal-uuid="${obj.jadwal_uuid || ''}"
+                                    id="select-status-${obj.uuid}"
+                                    style="min-width:50px;padding:2px 4px;font-size:12px;">
+                                    <option value="1" ${obj.user && obj.user.is_active ? 'selected' : ''}>Aktif</option>
+                                    <option value="0" ${obj.user && !obj.user.is_active ? 'selected' : ''}>Tidak Aktif</option>
+                                </select>`;
                                 }
                             }
                         ],
@@ -237,35 +314,38 @@
                                 });
                         },
                         on: {
-                        onAfterLoad:function(){
-                            // this.hideOverlay();
-                            this.adjustRowHeight();
-                            var jRole=this.data.order.length;
-                            $("#jRole").html(jRole);
+                            onAfterLoad: function() {
+                                // this.hideOverlay();
+                                this.adjustRowHeight();
+                                var jRole = this.data.order.length;
+                                $("#jRole").html(jRole);
 
-                             // Simpan id kolom filter terakhir yang difokuskan user
-                                        if (!window.lastFocusedFilterColumnId) window.lastFocusedFilterColumnId = null;
-                                        var self = this;
-                                        var columns = self.config.columns;
-                                        columns.forEach(function(col) {
-                                            if (col.header && col.header[1] && col.header[1].content === "serverFilter") {
-                                                var input = self.getFilter(col.id);
+                                // Simpan id kolom filter terakhir yang difokuskan user
+                                if (!window.lastFocusedFilterColumnId) window
+                                    .lastFocusedFilterColumnId = null;
+                                var self = this;
+                                var columns = self.config.columns;
+                                columns.forEach(function(col) {
+                                    if (col.header && col.header[1] && col.header[1]
+                                        .content === "serverFilter") {
+                                        var input = self.getFilter(col.id);
 
-                                                if (input && !input._focusListenerAdded) {
-                                                    input.addEventListener("focus", function() {
-                                                        window.lastFocusedFilterColumnId = col.id;
-                                                    });
-                                                    input._focusListenerAdded = true;
-                                                }
-                                            }
-                                        });
-                                        // Setelah render, fokuskan ke input filter sesuai id kolom terakhir yang difokuskan user
-                                        if (window.lastFocusedFilterColumnId) {
-                                            var input = self.getFilter(window.lastFocusedFilterColumnId);
-                                            // console.log("Focusing input:", window.lastFocusedFilterColumnId, input);
-                                            if (input) input.focus();
+                                        if (input && !input._focusListenerAdded) {
+                                            input.addEventListener("focus", function() {
+                                                window.lastFocusedFilterColumnId =
+                                                    col.id;
+                                            });
+                                            input._focusListenerAdded = true;
                                         }
-                        },
+                                    }
+                                });
+                                // Setelah render, fokuskan ke input filter sesuai id kolom terakhir yang difokuskan user
+                                if (window.lastFocusedFilterColumnId) {
+                                    var input = self.getFilter(window.lastFocusedFilterColumnId);
+                                    // console.log("Focusing input:", window.lastFocusedFilterColumnId, input);
+                                    if (input) input.focus();
+                                }
+                            },
                         },
                     },
                     {
@@ -300,28 +380,100 @@
 
             // Responsive: adjust datatable on window resize
             window.addEventListener('resize', function() {
-                // if ($$('pendaftaranTable')) {
-                //     // Atur ulang lebar container agar tetap bisa di-scroll horizontal
-                //     var container = document.getElementById('webix_datatable');
-                //     if (window.innerWidth <= 700) {
-                //         container.style.width = '100vw';
-                //         container.style.minWidth = '700px';
-                //         container.style.overflowX = 'auto';
-                //     } else {
-                //         container.style.width = '100%';
-                //         container.style.minWidth = '';
-                //         container.style.overflowX = '';
-                //     }
-                //     $$('pendaftaranTable').adjust();
-                // }
                 if ($$('pendaftaranTable')) {
                     $$('pendaftaranTable').adjust();
-                    // Auto-refresh data tanpa reload manual
+
                     $$('pendaftaranTable').clearAll();
                     $$('pendaftaranTable').load($$('pendaftaranTable').config.url);
                 }
             });
         });
+
+        document.addEventListener('change', function(e) {
+            if (e.target.classList.contains('select-status')) {
+                const userUuid = e.target.getAttribute('data-uuid');
+                const jadwalUuid = e.target.getAttribute('data-jadwal-uuid');
+                const selectedValue = e.target.value;
+
+                // Update warna select sesuai value
+                if (selectedValue === "1") {
+                    e.target.classList.add('bg-success', 'text-white');
+                    e.target.classList.remove('bg-secondary');
+                } else {
+                    e.target.classList.add('bg-secondary', 'text-white');
+                    e.target.classList.remove('bg-success');
+                }
+
+                // Update status user via AJAX
+                updateUserStatus(userUuid, selectedValue);
+            }
+        });
+
+        // Function untuk update status user (bukan load options)
+        function updateUserStatus(userUuid, isActive) {
+            // Convert string to boolean
+            const booleanValue = isActive === '1' || isActive === 1 || isActive === true;
+
+            fetch(`/user/${userUuid}/toggle-status`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': window.Laravel.csrfToken,
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ is_active: booleanValue })
+            })
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error(`HTTP error! status: ${res.status}`);
+                }
+                return res.json();
+            })
+            .then(response => {
+                // console.log("Status updated successfully:", response);
+                alert('Status berhasil diupdate!');
+                // Optional: tampilkan notifikasi sukses
+                // alert('Status berhasil diupdate!');
+                // Optional: refresh datatable
+                if ($$('pendaftaranTable')) {
+                    $$('pendaftaranTable').clearAll();
+                    $$('pendaftaranTable').load($$('pendaftaranTable').config.url);
+                }
+            })
+            .catch(error => {
+                console.error("Error updating status:", error);
+                alert('Gagal mengupdate status user!');
+                // Revert select ke value sebelumnya jika gagal
+                location.reload();
+            });
+        }
+
+        // Function untuk load user options (jika diperlukan untuk keperluan lain)
+        // function loadUserOptions(jadwalUuid, userUuid) {
+        //     console.log("Fetching users for jadwal UUID:", jadwalUuid, "and user UUID:", userUuid);
+        //     fetch(`/user/status?jadwal_uuid=${jadwalUuid}`, {
+        //         method: 'GET',
+        //         headers: {
+        //             'X-CSRF-TOKEN': window.Laravel.csrfToken,
+        //             'Accept': 'application/json',
+        //             'Content-Type': 'application/json'
+        //         }
+        //     })
+        //     .then(res => {
+        //         if (!res.ok) {
+        //             throw new Error(`HTTP error! status: ${res.status}`);
+        //         }
+        //         return res.json();
+        //     })
+        //     .then(users => {
+        //         console.log("Received users:", users);
+        //         // Jangan gunakan getElementById untuk select-status karena ada banyak
+        //         // Gunakan untuk keperluan lain jika diperlukan
+        //     })
+        //     .catch(error => {
+        //         console.error("Error fetching users:", error);
+        //     });
+        // }
 
         // Event handler tombol edit
         document.addEventListener("click", function(e) {
@@ -471,36 +623,39 @@
                 kategori._changeSetup = true; // Mark as setup
             }
 
-             // Show modal secara manual tanpa Bootstrap JS
-                        modal.classList.add('show');
-                        modal.style.display = 'block';
-                        modal.style.zIndex = '1050';
-                        modal.removeAttribute('aria-hidden');
-                        modal.setAttribute('aria-modal', 'true');
-                        // Tambah shadow pada modal
-                        const modalContent = modal.querySelector('.modal-content');
-                        if (modalContent) {
-                            modalContent.style.boxShadow = '0 0 32px 8px rgba(0,0,0,0.25), 0 2px 8px rgba(0,0,0,0.15)';
-                        }
+            // Show modal secara manual tanpa Bootstrap JS
+            modal.classList.add('show');
+            modal.style.display = 'block';
+            modal.style.zIndex = '1050';
+            modal.removeAttribute('aria-hidden');
+            modal.setAttribute('aria-modal', 'true');
+            // Tambah shadow pada modal
+            const modalContent = modal.querySelector('.modal-content');
+            if (modalContent) {
+                modalContent.style.boxShadow = '0 0 32px 8px rgba(0,0,0,0.25), 0 2px 8px rgba(0,0,0,0.15)';
+            }
 
-                        // Optional: close modal jika klik tombol close
-                        const closeBtn = modal.querySelector('.btn-close');
-                        if (closeBtn && !closeBtn._closeSetup) {
-                            closeBtn.addEventListener('click', function() {
-                                modal.classList.remove('show');
-                                modal.style.display = 'none';
-                                modal.setAttribute('aria-hidden', 'true');
-                                modal.removeAttribute('aria-modal');
-                                // Sembunyikan overlay
-                                if (overlay) {
-                                    overlay.style.opacity = '0';
-                                    setTimeout(function() {
-                                        overlay.style.display = 'none';
-                                    }, 200);
-                                }
-                            });
-                            closeBtn._closeSetup = true;
-                        }
+            // Optional: close modal jika klik tombol close
+            const closeBtn = modal.querySelector('.btn-close');
+            if (closeBtn && !closeBtn._closeSetup) {
+                closeBtn.addEventListener('click', function() {
+                    modal.classList.remove('show');
+                    modal.style.display = 'none';
+                    modal.setAttribute('aria-hidden', 'true');
+                    modal.removeAttribute('aria-modal');
+                    // Sembunyikan overlay
+                    if (overlay) {
+                        overlay.style.opacity = '0';
+                        setTimeout(function() {
+                            overlay.style.display = 'none';
+                        }, 200);
+                    }
+                });
+                closeBtn._closeSetup = true;
+            }
+
+            // Load user options after Webix is ready
+            // loadUserOptions();
 
         });
     </script>

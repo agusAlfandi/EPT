@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Models\Pendaftaran;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
@@ -23,7 +24,7 @@ class AdminController extends Controller
             $page = (int) $request->input('page', 1);
         }
 
-        $pendaftaran = Pendaftaran::query();
+    $pendaftaran = Pendaftaran::with('user');
 
         if ($request->filled('name')) {
             $pendaftaran->where('name', 'like', '%' . $request->input('name') . '%');
@@ -138,4 +139,24 @@ class AdminController extends Controller
 
         return redirect()->route('admin.pendaftaran')->with('success', 'Pendaftaran deleted successfully.');
     }
+
+    //     public function status(Request $request) {
+    //     $jadwalUuid = $request->input('jadwal_uuid');
+
+    //     // Jika ada jadwal_uuid, filter user berdasarkan jadwal tersebut
+    //     if ($jadwalUuid) {
+    //         // Sesuaikan dengan relasi jadwal-user Anda
+    //         $users = User::select('users.uuid', 'users.is_active', 'users.name')
+    //             ->whereRoleIs('peserta')
+    //             ->whereHas('jadwals', function($q) use ($jadwalUuid) {
+    //                 $q->where('jadwals.uuid', $jadwalUuid);
+    //             })
+    //             ->get();
+    //     } else {
+    //         // Jika tidak ada jadwal_uuid, ambil semua peserta
+    //         $users = User::select('uuid','is_active', 'name')->whereRoleIs('peserta')->get();
+    //     }
+
+    //     return response()->json($users);
+    // }
 }

@@ -31,8 +31,8 @@
                     </a> --}}
                 </div>
 
-                <div class="card-body" style="height: auto; overflow:auto;">
-                                        <div id="webix_datatable" style="height:auto; width:100%; overflow-x:auto;"></div>
+                <div class="card-body" style="height: auto;">
+                    <div id="webix_datatable" style="height:auto; width:100%;"></div>
                 </div>
             </div>
         </div>
@@ -44,15 +44,39 @@
         }
 
         document.addEventListener("DOMContentLoaded", function() {
-            // Inject CSS agar datatable bisa di-scroll horizontal di layar kecil
+            // CSS responsif untuk datatable: shrink fit ke layar mobile tanpa scroll horizontal
             const style = document.createElement('style');
             style.textContent = `
                 @media (max-width: 700px) {
                     #webix_datatable {
-                        width: 100vw !important;
-                        min-width: 700px !important;
-                        overflow-x: auto !important;
+                        width: 100% !important;
+                        min-width: unset !important;
+                        overflow-x: unset !important;
                     }
+                    #webix_datatable .webix_hcell {
+                        font-size: 11px !important;
+                        font-weight: 600 !important;
+                        text-align: center !important;
+                        padding: 3px 1px !important;
+                        background: #f8f9fa !important;
+                        border-bottom: 1px solid #e0e0e0 !important;
+                    }
+                    #webix_datatable .webix_cell {
+                        font-size: 10px !important;
+                        padding: 3px 1px !important;
+                        text-align: center !important;
+                        word-break: break-word !important;
+                        border-bottom: 1px solid #f0f0f0 !important;
+                    }
+                    #webix_datatable .btn, #webix_datatable button, #webix_datatable .btn-sm {
+                        font-size: 9px !important;
+                        padding: 2px 4px !important;
+                        margin: 0 1px !important;
+                        min-width: 30px !important;
+                        border-radius: 3px !important;
+                    }
+                    #webix_datatable .btn-edit { background: #ffc107 !important; color: #000 !important; border: none !important; }
+                    #webix_datatable .btn-danger { background: #dc3545 !important; color: #fff !important; border: none !important; }
                 }
             `;
             document.head.appendChild(style);
@@ -63,26 +87,23 @@
                         view: "datatable",
                         id: "jadwalTable",
                         selectable: true,
-                        scrollX: true,
-                        scrollY: true,
                         autoheight: true,
-                        // autowidth: true,
                         resizeColumn: true,
                         pager: "jadwalPager",
                         fixedRowHeight: false,
                         rowLineHeight: 26,
                         columns: [
                             { id: "uuid", header: "", width: 0, hidden: true },
-                            { header: "No", width: 50, css: "center", template: function(obj, common, value, config, index) {
+                            { header: "No", width: 45, css: "center", template: function(obj, common, value, config, index) {
                                 var page = $$("jadwalPager").data.page || 1;
                                 var size = $$("jadwalPager").data.size || 25;
                                 return ((page - 1) * size) + index + 1;
                             }},
-                            { id: "judul_jadwal", header: ["Judul Jadwal", { content: "serverFilter" }], fillspace: true },
-                            { id: "tgl_awal", header: ["Tanggal Awal", { content: "serverFilter" }], width: 120 },
-                            { id: "tgl_akhir", header: ["Tanggal Akhir", { content: "serverFilter" }], width: 120 },
-                            { id: "lokasi", header: ["Lokasi", { content: "serverFilter" }], fillspace: true },
-                            { id: "keterangan", header: ["Keterangan", { content: "serverFilter" }], fillspace: true }
+                            { id: "judul_jadwal", header: ["Judul Jadwal", { content: "serverFilter" }], fillspace: true, minWidth: 60, adjust: true, css: "center" },
+                            { id: "tgl_awal", header: ["Tanggal Awal", { content: "serverFilter" }], fillspace: true, minWidth: 60, adjust: true, css: "center" },
+                            { id: "tgl_akhir", header: ["Tanggal Akhir", { content: "serverFilter" }], fillspace: true, minWidth: 60, adjust: true, css: "center" },
+                            { id: "lokasi", header: ["Lokasi", { content: "serverFilter" }], fillspace: true, minWidth: 60, adjust: true, css: "center" },
+                            { id: "keterangan", header: ["Keterangan", { content: "serverFilter" }], fillspace: true, minWidth: 60, adjust: true, css: "center" }
                         ],
                         url: function(params) {
                             var page = params && params.start !== undefined ? Math.floor(params.start / 25) + 1 : 1;
@@ -123,6 +144,28 @@
                                 this.adjustRowHeight();
                                 var jRole = this.data.order.length;
                                 $("#jRole").html(jRole);
+
+                                // Simpan id kolom filter terakhir yang difokuskan user
+                                if (!window.lastFocusedFilterColumnId) window.lastFocusedFilterColumnId = null;
+                                var self = this;
+                                var columns = self.config.columns;
+                                columns.forEach(function(col) {
+                                    if (col.header && col.header[1] && col.header[1].content === "serverFilter") {
+                                        var input = self.getFilter(col.id);
+
+                                        if (input && !input._focusListenerAdded) {
+                                            input.addEventListener("focus", function() {
+                                                window.lastFocusedFilterColumnId = col.id;
+                                            });
+                                            input._focusListenerAdded = true;
+                                        }
+                                    }
+                                });
+                                // Setelah render, fokuskan ke input filter sesuai id kolom terakhir yang difokuskan user
+                                if (window.lastFocusedFilterColumnId) {
+                                    var input = self.getFilter(window.lastFocusedFilterColumnId);
+                                    if (input) input.focus();
+                                }
                             }
                         }
                     },
@@ -160,14 +203,14 @@
             });
 
              // Responsive: adjust datatable on window resize
-            window.addEventListener('resize', function() {
-                if ($$('userTable')) {
-                    $$('userTable').adjust();
-                    // Auto-refresh data tanpa reload manual
-                    $$('userTable').clearAll();
-                    $$('userTable').load($$('userTable').config.url);
-                }
-            });
+            // window.addEventListener('resize', function() {
+            //     if ($$('userTable')) {
+            //         $$('userTable').adjust();
+            //         // Auto-refresh data tanpa reload manual
+            //         $$('userTable').clearAll();
+            //         $$('userTable').load($$('userTable').config.url);
+            //     }
+            // });
         });
 
     </script>

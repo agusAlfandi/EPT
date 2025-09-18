@@ -241,7 +241,7 @@
                                 header: "Delete",
                                 adjust: true,
                                 template: function(obj) {
-                                    return `<form method="POST" action="/jadwal/${obj.uuid}" onsubmit="return confirm('Are you sure you want to delete this entry?');">
+                                    return `<form method="POST" action="/users/${obj.uuid}" onsubmit="return confirm('Are you sure you want to delete this entry?');">
                                                     <input type="hidden" name="_token" value='${window.Laravel.csrfToken}'>
                                                     <input type="hidden" name="_method" value="DELETE">
                                                     <button type="submit" class="btn btn-danger btn-sm">Delete</button>

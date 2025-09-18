@@ -91,3 +91,9 @@ Route::group(['middleware' => ['auth:admin']], function() {
     Route::get('/users/list', [ListPesertaController::class, 'getUsers'])->name('users.list');
     Route::delete('/users/{uuid}', [ListPesertaController::class, 'destroy'])->name('user.destroy');
 });
+
+// Route status User
+Route::group(['middleware' => ['auth:admin']], function () {
+    // Route::get('/user/status', [UserController::class, 'status'])->name('user.status');
+    Route::post('/user/{uuid}/toggle-status', [UserController::class, 'toggleStatus'])->name('user.toggleStatus');
+});

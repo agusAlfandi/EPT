@@ -122,8 +122,41 @@ class UserController extends Controller
     public function destroy($uuid)
     {
         $user = User::where('uuid', $uuid)->firstOrFail();
+        // Hapus relasi user di tabel pivot jadwal_peserta (atau list_peserta)
+        if (method_exists($user, 'jadwals')) {
+            $user->jadwals()->detach();
+        }
+        // Jika ada relasi lain, tambahkan di sini
         $user->delete();
 
         return redirect()->route('user.index')->with('success', 'User deleted successfully.');
+    }
+
+    public function status() {
+        $users = User::select('uuid','is_active')->whereRoleIs('peserta')->get();
+        return response()->json($users);
+    }
+
+    public function toggleStatus(Request $request, $uuid)
+    {
+        $request->validate([
+            'is_active' => 'required|boolean'
+        ]);
+
+        $user = User::where('uuid', $uuid)->firstOrFail();
+        
+        // Update status user
+        $user->is_active = $request->is_active;
+        $user->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Status user berhasil diupdate',
+            'user' => [
+                'uuid' => $user->uuid,
+                'name' => $user->name,
+                'is_active' => $user->is_active
+            ]
+        ]);
     }
 }

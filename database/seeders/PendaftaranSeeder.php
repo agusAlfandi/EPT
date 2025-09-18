@@ -13,8 +13,15 @@ class PendaftaranSeeder extends Seeder
      */
     public function run(): void
     {
-        Pendaftaran::factory()->create(['user_id' => 1]);
+        // Buat data pendaftaran untuk setiap user yang ada (1 pendaftaran per user)
+        $users = \App\Models\User::all();
 
-        Pendaftaran::factory(100)->create();
+        foreach ($users as $user) {
+            Pendaftaran::factory()->create([
+                'user_id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+            ]);
+        }
     }
 }
